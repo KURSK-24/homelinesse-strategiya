@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор дохода на плетении из ротанга · Homelinesse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+:root{--bg:#f9f6f1;--card:#ffffff;--ink:#1b241e;--muted:#5e6861;--green:#1f3b2c;--terra:#c85a32;--sand:#e8dfd1;--soft:#f2ece1;--display:"Playfair Display",Georgia,serif;--body:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--body)}
+.wrap{max-width:940px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:24px}
+.top-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:700;font-size:13.5px;color:var(--green);background:var(--soft);padding:8px 14px;border-radius:999px}
+.badge{font-size:12.5px;font-weight:700;color:var(--terra);background:#fbeae3;padding:6px 12px;border-radius:999px}
+.hero{background:var(--terra);color:#fff;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}
+@media(max-width:740px){.hero{grid-template-columns:1fr}}
+.hero-t{padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.hero h1{font-family:var(--display);font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0}
+.hero p{margin:0;opacity:.94;font-size:14.5px}
+.hero-img{min-height:240px;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--sand);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 28px rgba(31,59,44,.05)}
+h2{font-size:18px;font-weight:800;margin:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between}
+.field label b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--terra);cursor:pointer}
+.cards-sel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item-btn{border:1.5px solid var(--sand);background:var(--bg);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font-family:var(--body);transition:.2s}
+.item-btn b{display:block;font-size:13.5px}
+.item-btn span{font-size:12px;color:var(--muted)}
+.item-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.item-btn.active span{color:#d5e2d9}
+.res-box{background:var(--green);color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.big{font-size:clamp(30px,4vw,38px);font-weight:800;color:#ffd8c2;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+.kpi span{font-size:12px;opacity:.85;display:block}
+.kpi b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.cta{display:inline-flex;justify-content:center;align-items:center;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:14px 18px;border-radius:14px;transition:.2s;width:100%}
+.cta:hover{filter:brightness(1.06)}
+.note{font-size:12.5px;color:var(--muted);text-align:center}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card,.hero{animation:fadeUp .45s ease both}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a class="back" href="../">← Вернуться к стратегии</a>
+    <span class="badge">Прототип лид-магнита №2 · Кодовое слово ДОХОД</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-t">
+      <h1>Сколько можно заработать на плетении из ротанга</h1>
+      <p>Выберите формат изделий и комфортный темп в неделю - калькулятор покажет себестоимость, выручку и чистую прибыль в месяц</p>
+    </div>
+    <div class="hero-img">
+      <img src="../img/calc-dohod.jpg" alt="Готовые кашпо и корзины из ротанга на террасе">
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Выберите изделия и темп</h2>
+      <div class="cards-sel" id="prodList">
+        <button type="button" class="item-btn active" data-price="2400" data-cost="620" data-hours="3.5">
+          <b>Кашпо 12-16 л</b><span>Цена ~2 400 ₽ · 3.5 ч</span>
+        </button>
+        <button type="button" class="item-btn" data-price="3900" data-cost="980" data-hours="5">
+          <b>Напольное кашпо 25 л</b><span>Цена ~3 900 ₽ · 5 ч</span>
+        </button>
+        <button type="button" class="item-btn" data-price="5500" data-cost="1450" data-hours="7">
+          <b>Корзина для белья</b><span>Цена ~5 500 ₽ · 7 ч</span>
+        </button>
+        <button type="button" class="item-btn" data-price="18500" data-cost="5200" data-hours="18">
+          <b>Подвесное кресло / пуф</b><span>Цена ~18 500 ₽ · 18 ч</span>
+        </button>
+      </div>
+      <div class="field">
+        <label><span>Сколько изделий в неделю</span><b id="vCount">3 шт</b></label>
+        <input type="range" id="cnt" min="1" max="10" value="3">
+      </div>
+      <div class="field">
+        <label><span>Наценка за индивидуальный заказ / цвет</span><b id="vExtra">0%</b></label>
+        <input type="range" id="extra" min="0" max="40" step="5" value="0">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Ваша экономика в месяц (4 недели)</h2>
+      <div class="res-box">
+        <div>
+          <span style="font-size:13px;opacity:.85">Чистая прибыль в месяц</span>
+          <div class="big" id="outNet">21 360 ₽</div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>Выручка за месяц</span><b id="outRev">28 800 ₽</b></div>
+          <div class="kpi"><span>Расходы на ротанг и основу</span><b id="outCost">7 440 ₽</b></div>
+          <div class="kpi"><span>Занятость в неделю</span><b id="outHours">10.5 ч</b></div>
+          <div class="kpi"><span>Доход за 1 час работы</span><b id="outRate">508 ₽/ч</b></div>
+        </div>
+      </div>
+      <a class="cta" href="https://t.me/tatiana_yurova_loza_school" target="_blank" rel="noopener">Забрать гайд «Как продавать изделия из ротанга» →</a>
+      <p class="note">Оптовая закупка ротанга снижает себестоимость на 20-25% и увеличивает чистую маржу</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const btns = document.querySelectorAll('.item-btn');
+let sel = {price:2400, cost:620, hours:3.5};
+btns.forEach(b => b.addEventListener('click', () => {
+  btns.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  sel = {price:+b.dataset.price, cost:+b.dataset.cost, hours:+b.dataset.hours};
+  calc();
+}));
+const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+function calc(){
+  const cnt = +document.getElementById('cnt').value;
+  const ex = +document.getElementById('extra').value;
+  document.getElementById('vCount').textContent = cnt + ' шт';
+  document.getElementById('vExtra').textContent = '+' + ex + '%';
+  const monthCnt = cnt * 4;
+  const price = sel.price * (1 + ex/100);
+  const rev = price * monthCnt;
+  const cost = sel.cost * monthCnt;
+  const net = rev - cost;
+  const hrsWeek = cnt * sel.hours;
+  const rate = net / (hrsWeek * 4);
+  document.getElementById('outNet').textContent = fmt(net);
+  document.getElementById('outRev').textContent = fmt(rev);
+  document.getElementById('outCost').textContent = fmt(cost);
+  document.getElementById('outHours').textContent = hrsWeek.toFixed(1).replace('.0','') + ' ч';
+  document.getElementById('outRate').textContent = Math.round(rate) + ' ₽/ч';
+}
+['cnt','extra'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

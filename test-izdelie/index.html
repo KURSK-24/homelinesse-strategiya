@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: какое первое изделие из ротанга подойдёт вам · Homelinesse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+:root{--bg:#f9f6f1;--card:#ffffff;--ink:#1b241e;--muted:#5e6861;--green:#1f3b2c;--terra:#c85a32;--sand:#e8dfd1;--soft:#f2ece1;--display:"Playfair Display",Georgia,serif;--body:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--body)}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:22px}
+.top-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:700;font-size:13.5px;color:var(--green);background:var(--soft);padding:8px 14px;border-radius:999px}
+.badge{font-size:12.5px;font-weight:700;color:var(--terra);background:#fbeae3;padding:6px 12px;border-radius:999px}
+.hero{background:var(--green);color:#fff;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.hero-t{padding:26px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.hero h1{font-family:var(--display);font-size:clamp(24px,4vw,34px);line-height:1.12;margin:0}
+.hero p{margin:0;opacity:.92;font-size:14px}
+.hero-img{min-height:210px;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.card{background:var(--card);border:1px solid var(--sand);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 28px rgba(31,59,44,.05)}
+.prog{height:8px;background:var(--soft);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:var(--terra);width:25%;transition:width .3s ease}
+.q-title{font-size:20px;font-weight:800;margin:0}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:1.5px solid var(--sand);background:var(--bg);border-radius:14px;padding:14px 16px;text-align:left;font:600 14.5px var(--body);cursor:pointer;transition:.2s}
+.opt:hover{border-color:var(--terra);background:#fff}
+.res{display:none;flex-direction:column;gap:14px}
+.res.show{display:flex}
+.res-tag{align-self:flex-start;background:var(--soft);color:var(--green);font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px}
+.cta{display:inline-flex;justify-content:center;align-items:center;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:14px 18px;border-radius:14px;width:100%}
+.restart{background:none;border:none;color:var(--muted);font:600 13px var(--body);cursor:pointer;text-decoration:underline;align-self:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a class="back" href="../">← Вернуться к стратегии</a>
+    <span class="badge">Прототип лид-магнита №3 · Кодовое слово СТАРТ</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-t">
+      <h1>Какое первое изделие из ротанга подойдёт именно вам</h1>
+      <p>4 коротких вопроса за 1 минуту: подберём проект под ваш опыт, время и цель, чтобы точно получилось с первого раза</p>
+    </div>
+    <div class="hero-img">
+      <img src="../img/test-izdelie.jpg" alt="Изделия из ротанга в светлом интерьере">
+    </div>
+  </header>
+
+  <div class="card" id="quizBox">
+    <div class="prog"><div class="prog-fill" id="prog"></div></div>
+    <div id="stepLabel" style="font-size:12.5px;font-weight:700;color:var(--muted)">Вопрос 1 из 4</div>
+    <h2 class="q-title" id="qTitle"></h2>
+    <div class="opts" id="opts"></div>
+  </div>
+
+  <div class="card res" id="resBox">
+    <span class="res-tag" id="resTag">Ваш идеальный старт</span>
+    <h2 class="q-title" id="resTitle"></h2>
+    <p id="resDesc" style="margin:0"></p>
+    <div style="background:var(--soft);border-radius:16px;padding:14px 16px;font-size:14px">
+      <b>Что понадобится:</b> <span id="resPack"></span>
+    </div>
+    <a class="cta" href="https://t.me/tatiana_yurova_loza_school" target="_blank" rel="noopener">Забрать пошаговый урок под это изделие в Telegram →</a>
+    <button type="button" class="restart" onclick="startQuiz()">Пройти тест заново</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {t:"Зачем вы хотите научиться плести из ротанга?", o:[
+    {txt:"Для души и уюта дома / на дачу", k:"home"},
+    {txt:"Хочу делать красивые подарки близким", k:"gift"},
+    {txt:"Рассматриваю как дополнительный заработок на заказ", k:"biz"}
+  ]},
+  {t:"Какой у вас сейчас опыт в плетении?", o:[
+    {txt:"Никогда не пробовала, полный ноль", k:"home"},
+    {txt:"Плела из бумажной лозы / пробовала рукоделие", k:"gift"},
+    {txt:"Уже пробовала ротанг, хочу системно и на продажу", k:"biz"}
+  ]},
+  {t:"Сколько времени готовы выделить на первое изделие?", o:[
+    {txt:"Один вечер (2-3 часа)", k:"gift"},
+    {txt:"Выходные (4-6 часов спокойно)", k:"home"},
+    {txt:"Готова уделять 8-10 часов в неделю", k:"biz"}
+  ]},
+  {t:"Что хочется сплести в первую очередь?", o:[
+    {txt:"Аккуратное настольное кашпо или поднос", k:"gift"},
+    {txt:"Стильное кашпо для цветов на 12-20 литров", k:"home"},
+    {txt:"Набор кашпо или корзину, которую сразу можно продать", k:"biz"}
+  ]}
+];
+const results = {
+  gift: {
+    tag:"Быстрый старт за 1 вечер",
+    title:"Настольное кашпо 5-7 л или плетёный поднос",
+    desc:"Идеальный вариант, чтобы почувствовать материал без страха испортить большой объём. На выходе сразу готовая вещь для дома или в подарок.",
+    pack:"1 моток полумесяца 7 мм (0.5 кг), основа-ведро 5 л и кусачки. Время сборки: 2.5-3 часа."
+  },
+  home: {
+    tag:"Хит новичков · Точный результат",
+    title:"Садовое / интерьерное кашпо 12-16 л классическим узором",
+    desc:"Самая популярная форма: на ней удобно ставить ровные стойки, выводить красивую косичку по краю и сразу украсить террасу или комнату.",
+    pack:"1 кг ротанга 7 мм, строительное ведро 12-16 л, сверло 7 мм и кусачки. Время сборки: 4-5 часов."
+  },
+  biz: {
+    tag:"Фокус на доход и заказы",
+    title:"Комплект из 2-3 кашпо в едином стиле или бельевая корзина",
+    desc:"Комплекты продаются дороже и быстрее одиночных горшков. Вы сразу отработаете ровный край, расчёт метража и упаковку под клиента.",
+    pack:"2-3 кг ротанга в трендовом оттенке (дуб, графит, слоновая кость), 2-3 основы и калькулятор себестоимости."
+  }
+};
+let idx = 0, score = {gift:0, home:0, biz:0};
+function renderQ(){
+  const q = questions[idx];
+  document.getElementById('prog').style.width = ((idx+1)/questions.length*100) + '%';
+  document.getElementById('stepLabel').textContent = `Вопрос ${idx+1} из ${questions.length}`;
+  document.getElementById('qTitle').textContent = q.t;
+  const box = document.getElementById('opts');
+  box.innerHTML = '';
+  q.o.forEach(opt => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.textContent = opt.txt;
+    b.onclick = () => {
+      score[opt.k]++;
+      idx++;
+      if(idx < questions.length) renderQ();
+      else showRes();
+    };
+    box.appendChild(b);
+  });
+}
+function showRes(){
+  document.getElementById('quizBox').style.display = 'none';
+  const best = Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0];
+  const r = results[best];
+  document.getElementById('resTag').textContent = r.tag;
+  document.getElementById('resTitle').textContent = r.title;
+  document.getElementById('resDesc').textContent = r.desc;
+  document.getElementById('resPack').textContent = r.pack;
+  document.getElementById('resBox').classList.add('show');
+}
+function startQuiz(){
+  idx = 0; score = {gift:0, home:0, biz:0};
+  document.getElementById('resBox').classList.remove('show');
+  document.getElementById('quizBox').style.display = 'flex';
+  renderQ();
+}
+startQuiz();
+</script>
+</body>
+</html>

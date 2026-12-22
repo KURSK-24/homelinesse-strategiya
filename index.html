@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Предстратегия Homelinesse · С 2 700 до 5 000+ рег + YouTube</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+:root{
+  --bg:#f9f6f1; --card:#ffffff; --ink:#1b241e; --muted:#5c665f;
+  --green:#1f3b2c; --green-2:#eaf1ec; --terra:#c85a32; --terra-2:#fbeae3;
+  --sand:#e6ddd0; --line:#e3dacb;
+  --display:"Playfair Display",Georgia,serif; --body:"Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.14;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(22px,3.2vw,31px);letter-spacing:-.01em}
+h3{font-weight:700;font-size:17px}
+p{margin:0}
+a{color:inherit}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px max(16px,4vw)}
+.nav a{flex:none;text-decoration:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--green-2);color:var(--green);transition:.2s}
+.nav a:hover{background:var(--green);color:#fff}
+
+/* Hero */
+.hero{background:var(--green);color:#fff;padding:38px max(16px,4vw) 46px}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}}
+.kick{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700;margin-bottom:14px}
+.hero h1{font-family:var(--display);font-size:clamp(30px,4.8vw,48px)}
+.hero .lead{font-size:16px;opacity:.92;margin-top:12px;max-width:52ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta span{background:rgba(255,255,255,.13);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+
+.hero-card{background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.28)}
+.hero-pic{aspect-ratio:16/10;overflow:hidden}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero-flow{padding:16px 18px;display:flex;flex-direction:column;gap:7px}
+.hero-flow .ttl{font-weight:800;font-size:13.5px;color:var(--green)}
+.st{display:grid;grid-template-columns:24px 1fr auto;gap:9px;align-items:center;background:var(--green-2);border-radius:11px;padding:7px 11px;font-size:13px;font-weight:600}
+.st .n{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:800}
+.st small{font-size:11.5px;color:var(--muted)}
+.st.end{background:var(--terra);color:#fff}
+.st.end .n{background:#fff;color:var(--terra)}
+.st.end small{color:#ffe4da}
+
+/* Layout */
+.wrap{max-width:1080px;margin:0 auto;padding:42px max(16px,4vw) 72px;display:flex;flex-direction:column;gap:56px}
+section{display:flex;flex-direction:column;gap:18px;animation:fadeUp .5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.k{align-self:flex-start;background:var(--terra);color:#fff;font-weight:700;font-size:12.5px;padding:5px 13px;border-radius:999px}
+.sub{color:var(--muted);max-width:68ch;font-size:15px}
+.cap{font-size:12.5px;color:var(--muted)}
+
+.ins{background:var(--green);color:#fff;border-radius:18px;padding:16px 20px;display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start}
+.ins .i{width:30px;height:30px;border-radius:50%;background:var(--terra);display:grid;place-items:center;font-weight:800}
+.ins b{color:#ffd8c2}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.num{background:var(--card);border:1px solid var(--sand);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.num b{font-size:clamp(24px,3vw,31px);font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.1}
+.num.warn b{color:var(--terra)}
+.num span{font-size:13px;color:var(--muted)}
+
+.panel{background:var(--card);border:1px solid var(--sand);border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+
+/* YouTube thumbs */
+.yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.yt-grid{grid-template-columns:1fr}}
+.yt-card{background:var(--card);border:1px solid var(--sand);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.yt-card .pic{aspect-ratio:16/9;overflow:hidden;background:#111}
+.yt-card img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.yt-card .bd{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.yt-card .bd b{font-size:14px;line-height:1.3}
+.yt-card .bd span{font-size:12.5px;color:var(--terra);font-weight:700}
+
+/* Flows */
+.flow{background:var(--card);border:1px solid var(--sand);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.fs{border-radius:13px;padding:10px 13px;background:var(--green-2);font-size:13.5px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.fs.gap{background:#fff;border:1.5px dashed var(--terra);color:var(--terra);font-weight:600}
+.fs.new{background:#e1efe5;font-weight:600}
+.fs.end{background:var(--green);color:#fff;font-weight:700}
+.fs small{font-size:11.5px;opacity:.8;text-align:right}
+.dn{text-align:center;color:var(--terra);font-weight:800;line-height:1}
+
+/* Competitors bars */
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 92px;gap:12px;align-items:center;font-size:13.5px}
+@media(max-width:560px){.bar{grid-template-columns:1fr 90px}.bar .tr{grid-column:1/-1;grid-row:2}}
+.tr{height:18px;background:var(--green-2);border-radius:999px;overflow:hidden}
+.fl{display:block;height:100%;background:var(--green);border-radius:999px}
+.fl.t{background:var(--terra)}
+.bar .v{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Prototypes */
+.proto{background:var(--card);border:1px solid var(--sand);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:.22s}
+.proto:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(31,59,44,.1)}
+.proto-img{aspect-ratio:16/9;overflow:hidden}
+.proto-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.proto-bd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proto-tag{align-self:flex-start;background:var(--terra-2);color:var(--terra);font-weight:800;font-size:11.5px;padding:4px 10px;border-radius:999px}
+.proto-bd p{font-size:13.5px;color:var(--muted);flex:1}
+.cta{display:inline-flex;justify-content:center;align-items:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:11px 16px;border-radius:12px;transition:.2s}
+.cta:hover{background:var(--terra)}
+
+/* Rhythm */
+.rhythm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rhythm{grid-template-columns:1fr}}
+.rh{background:var(--card);border:1px solid var(--sand);border-radius:18px;overflow:hidden}
+.rh .hd{background:var(--green);color:#fff;font-weight:800;padding:10px 14px;font-size:14px}
+.rh ul{margin:0;padding:12px 14px 14px 30px;font-size:13.5px;display:flex;flex-direction:column;gap:6px}
+
+/* Unit economics */
+.calc-econ{background:var(--card);border:1.5px solid var(--green);border-radius:24px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+@media(max-width:760px){.calc-econ{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.fld label{font-size:13px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between}
+.fld label b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--terra);cursor:pointer}
+.econ-res{background:var(--green);color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.econ-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:8px}
+.econ-row:last-child{border:none;padding-bottom:0}
+.econ-row b{font-size:20px;font-variant-numeric:tabular-nums;color:#ffd8c2}
+
+/* Questions */
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:680px){.check{grid-template-columns:1fr}}
+.ck{background:var(--card);border:1px solid var(--sand);border-radius:16px;padding:13px 15px;display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:14px;font-weight:600}
+.ck .bx{width:18px;height:18px;border:2px solid var(--terra);border-radius:5px;margin-top:2px}
+.ck small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#now">Цифры сейчас</a>
+  <a href="#leaks">Где сливает</a>
+  <a href="#comp">Конкуренты</a>
+  <a href="#lm">3 калькулятора</a>
+  <a href="#plan">План IG + YouTube</a>
+  <a href="#econ">Юнит-экономика</a>
+  <a href="#q">Вопросы на встречу</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="kick">Предстратегия по внешним ссылкам · 22.12.2026</span>
+      <h1>Homelinesse: с 2 700 до 5 000+ рег и запуск YouTube</h1>
+      <p class="lead">Аудит Instagram (183K) и YouTube (73.4K) Татьяны Юровой, разбор точек потери трафика, анализ конкурентов по ротангу и 3 готовых прототипа интерактивных лид-магнитов</p>
+      <div class="meta">
+        <span>Органика без бюджета на рекламу</span>
+        <span>Без ежедневных съёмок эксперта</span>
+        <span>Фокус: обучение плетению из ротанга</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-pic"><img src="img/hero-rotang.jpg" alt="Мастерская плетения из ротанга"></div>
+      <div class="hero-flow">
+        <div class="ttl">Целевая связка: IG + YouTube -> база</div>
+        <div class="st"><span class="n">1</span><span>2-3 ролика в день (IG + YT Shorts) + пробные Reels</span><small>готовые кадры</small></div>
+        <div class="st"><span class="n">2</span><span>3 кодовых слова в IG + «Связанное видео» на YouTube</span><small>под ротанг</small></div>
+        <div class="st"><span class="n">3</span><span>Telegram-бот с проверкой подписки и калькулятором</span><small>автовыдача</small></div>
+        <div class="st end"><span class="n">4</span><span>Мини-продукт и прогрев на «Ротанговый рай» / клуб</span><small>от 5 000+ рег</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="now">
+  <span class="k">1 · Точка А по открытым данным</span>
+  <h2>Сильный актив, который работает на 20% от потенциала</h2>
+  <p class="sub">Мы посмотрели публичные профили, последние 12 Reels, 25 длинных видео и 629 Shorts. Внутреннюю аналитику ботов и оплаты обсудим на встрече, но внешняя картина уже объясняет потолок в 2 700 регистраций</p>
+  <div class="nums">
+    <div class="num"><b>183 000</b><span>подписчиков в Instagram @homelinesse</span></div>
+    <div class="num warn"><b>~4 600</b><span>медиана просмотров последних 12 Reels (разброс от 117 до 23.9K)</span></div>
+    <div class="num"><b>73 400</b><span>подписчиков на YouTube (629 Shorts + 25 длинных видео)</span></div>
+    <div class="num warn"><b>5 мес</b><span>на канале не выходили длинные видео по ротангу</span></div>
+  </div>
+
+  <div class="yt-grid">
+    <div class="yt-card">
+      <div class="pic"><img src="img/yt-rotang-01.jpg" alt="Что такое ротанг с нуля"></div>
+      <div class="bd"><b>Что такое ротанг? Ротанг с нуля</b><span>2.2K просмотров · 5 мес назад</span></div>
+    </div>
+    <div class="yt-card">
+      <div class="pic"><img src="img/yt-rotang-02.jpg" alt="Как рассчитать ротанг"></div>
+      <div class="bd"><b>Как рассчитать ротанг и не прогадать?</b><span>1.1K просмотров · 5 мес назад</span></div>
+    </div>
+    <div class="yt-card">
+      <div class="pic"><img src="img/yt-rotang-03.jpg" alt="Техники и виды плетения"></div>
+      <div class="bd"><b>Техники и виды плетения из ротанга</b><span>1.1K просмотров · 5 мес назад</span></div>
+    </div>
+  </div>
+  <p class="cap">Хорошая новость: у Татьяны уже есть база качественных роликов по ротангу и 300+ уроков школы — не нужно начинать съёмки с нуля</p>
+</section>
+
+<section id="leaks">
+  <span class="k">2 · Где сейчас сливается трафик</span>
+  <h2>Три главные утечки в Instagram и YouTube</h2>
+  <div class="two">
+    <div class="flow">
+      <h3>Сейчас (по внешним ссылкам)</h3>
+      <div class="fs"><span>Reels публикуются «как-то» рилсмейкером</span><small>117 - 23.9K</small></div><div class="dn">↓</div>
+      <div class="fs gap">Под всеми роликами одна копипаста про слово БОКС</div><div class="dn">↓</div>
+      <div class="fs gap">Подарок про бумажную лозу, а не про ротанг</div><div class="dn">↓</div>
+      <div class="fs"><span>Shorts на YouTube названы датой («18 декабря») или «БОКС»</span><small>описание пустое</small></div><div class="dn">↓</div>
+      <div class="fs gap">Ссылка в шапке YouTube ведёт в открытый ТГ без бота</div>
+    </div>
+    <div class="flow">
+      <h3>Как докручиваем в контент-заводе</h3>
+      <div class="fs new"><span>2-3 ленивых ролика в день + пробные (Trial Reels)</span><small>без съёмок</small></div><div class="dn">↓</div>
+      <div class="fs new"><span>Живые описания под тему + 3 слова: РОТАНГ, ДОХОД, СТАРТ</span><small>сегментация</small></div><div class="dn">↓</div>
+      <div class="fs new"><span>На каждом YT Short кнопка «Связанное видео» -> длинный ролик</span><small>в 1 клик</small></div><div class="dn">↓</div>
+      <div class="fs new"><span>С длинного ролика прямая ссылка в Telegram-бот с меткой</span><small>база растёт</small></div><div class="dn">↓</div>
+      <div class="fs end"><span>Интерактивный калькулятор -> мини-продукт -> курс</span><small>5 000+ рег</small></div>
+    </div>
+  </div>
+  <div class="ins"><span class="i">!</span><p>Раз проект уже делает <b>~2 700 регистраций в месяц</b> на одном-единственном копипаст-призыве в Instagram, значит аудитория отлично реагирует на кодовые слова. Убирая копипасту и подключая YouTube, мы масштабируем уже доказанный спрос</p></div>
+</section>
+
+<section id="comp">
+  <span class="k">3 · Анализ конкурентов (YouTube)</span>
+  <h2>В нише ротанга длинные ролики собирают сотни тысяч просмотров</h2>
+  <p class="sub">Мы проверили поисковую выдачу YouTube по запросу «плетение из ротанга обучение для начинающих». Рынок огромный, и главные темы-магниты совпадают с нашими калькуляторами</p>
+  <div class="panel">
+    <div class="bar"><span><b>БОЛЬШЕ ЦВЕТОВ</b> · «Weaving a rattan planter» (7:54)</span><div class="tr"><span class="fl" style="width:100%"></span></div><span class="v">1 643 553</span></div>
+    <div class="bar"><span><b>Плетем из ротанга легко</b> · «Кашпо своими руками» (23:44)</span><div class="tr"><span class="fl" style="width:77%"></span></div><span class="v">1 261 651</span></div>
+    <div class="bar"><span><b>Селянка Иглинчанка</b> · «Расчёт количества ротанга» (4:23)</span><div class="tr"><span class="fl t" style="width:29%"></span></div><span class="v">478 832</span></div>
+    <div class="bar"><span><b>Татьяна Щабельская</b> · «Мастер-класс: кашпо с нуля» (14:17)</span><div class="tr"><span class="fl" style="width:27%"></span></div><span class="v">442 034</span></div>
+    <div class="bar"><span><b>Alexander Dmitriev</b> · «Урок плетения кашпо ч.1» (18:55)</span><div class="tr"><span class="fl" style="width:20%"></span></div><span class="v">324 548</span></div>
+    <div class="bar"><span><b>Школа ротанга</b> · «Урок №1. Основы плетения» (36:45)</span><div class="tr"><span class="fl" style="width:16%"></span></div><span class="v">261 740</span></div>
+  </div>
+  <div class="ins"><span class="i">→</span><p>Почти <b>полмиллиона просмотров (478 832)</b> конкурент собрал на одном коротком ролике про <b>расчёт ротанга для кашпо</b>. Именно поэтому мы сразу собрали интерактивный калькулятор расчёта ротанга как главный лид-магнит</p></div>
+</section>
+
+<section id="lm">
+  <span class="k">4 · Три живых прототипа лид-магнитов</span>
+  <h2>Калькуляторы и тест вместо одного «БОКСА»</h2>
+  <p class="sub">Все три прототипа уже работают и открываются с телефона. В бою они выдаются через Telegram-бот после проверки подписки, с себестоимостью 0 ₽ при любом трафике</p>
+  <div class="three">
+    <div class="proto">
+      <div class="proto-img"><img src="img/calc-rotang.jpg" alt="Калькулятор расчёта ротанга"></div>
+      <div class="proto-bd">
+        <span class="proto-tag">Слово РОТАНГ · Новички</span>
+        <h3>Калькулятор расчёта ротанга на кашпо</h3>
+        <p>Человек вводит форму и размеры ёмкости -> получает точный метраж, вес в кг, шаг стоек и список инструментов</p>
+        <a class="cta" href="./calc-rotang/">Открыть калькулятор →</a>
+      </div>
+    </div>
+    <div class="proto">
+      <div class="proto-img"><img src="img/calc-dohod.jpg" alt="Калькулятор дохода на плетении"></div>
+      <div class="proto-bd">
+        <span class="proto-tag">Слово ДОХОД · Заработок</span>
+        <h3>Калькулятор дохода на плетении</h3>
+        <p>Показывает себестоимость, выручку и чистую прибыль в месяц при плетении кашпо, корзин или мебели на заказ</p>
+        <a class="cta" href="./calc-dohod/">Открыть калькулятор →</a>
+      </div>
+    </div>
+    <div class="proto">
+      <div class="proto-img"><img src="img/test-izdelie.jpg" alt="Тест выбора первого изделия"></div>
+      <div class="proto-bd">
+        <span class="proto-tag">Слово СТАРТ · Выбор пути</span>
+        <h3>Тест «Какое первое изделие подойдёт вам»</h3>
+        <p>4 вопроса за 1 минуту: подбирает идеальный проект на старт и ведёт в мини-урок по этому изделию</p>
+        <a class="cta" href="./test-izdelie/">Пройти тест →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <span class="k">5 · План IG + YouTube</span>
+  <h2>Как работает контент-завод по неделям</h2>
+  <div class="rhythm">
+    <div class="rh"><div class="hd">Каждый день</div><ul><li>2-3 ленивых рилс в ленту IG</li><li>2-4 пробных рилс (Trial Reels)</li><li>Те же 2-3 ролика в YT Shorts с SEO-заголовками</li><li>Привязка «Связанного видео» в Shorts</li></ul></div>
+    <div class="rh"><div class="hd">Каждую неделю</div><ul><li>1 длинное SEO-видео на YouTube (10-15 мин)</li><li>Посты и прогрев в Telegram-канале</li><li>Сквозной отчёт по меткам IG и YT</li></ul></div>
+    <div class="rh"><div class="hd">Каждые 2 недели</div><ul><li>Разбор виральных роликов конкурентов</li><li>Обновление банка хуков и обложек</li><li>Масштабирование связок-лидеров</li></ul></div>
+    <div class="rh"><div class="hd">Каждый месяц</div><ul><li>Аудит воронки от просмотра до оплаты</li><li>Тест нового лид-магнита / мини-продукта</li><li>Окно продаж на тёплую базу</li></ul></div>
+  </div>
+</section>
+
+<section id="econ">
+  <span class="k">6 · Юнит-экономика (интерактивная)</span>
+  <h2>Посчитаем экономику вместе на встрече</h2>
+  <p class="sub">Мы не знаем ваши текущие чеки и конверсию из регистрации в оплату, поэтому не придумываем цифры за вас. Подвигайте ползунки под ваши реальные данные на созвоне</p>
+  <div class="calc-econ">
+    <div>
+      <div class="fld"><label><span>Целевой поток регистраций в месяц</span><b id="eRegsV">5 000 рег</b></label><input type="range" id="eRegs" min="2700" max="12000" step="100" value="5000"></div>
+      <div class="fld"><label><span>Средний чек продукта (курс / клуб)</span><b id="eCheckV">15 000 ₽</b></label><input type="range" id="eCheck" min="3000" max="50000" step="500" value="15000"></div>
+      <div class="fld"><label><span>Конверсия из регистрации в покупку (замер на 1-й неделе)</span><b id="eConvV">2.0%</b></label><input type="range" id="eConv" min="0.5" max="8" step="0.5" value="2"></div>
+    </div>
+    <div class="econ-res">
+      <div class="econ-row"><span>Покупок при текущих 2 700 рег</span><b id="eOldBuy">54</b></div>
+      <div class="econ-row"><span>Покупок при целевом потоке</span><b id="eNewBuy">100</b></div>
+      <div class="econ-row"><span>Выручка в месяц (при цели)</span><b id="eNewRev">1 500 000 ₽</b></div>
+      <div class="econ-row"><span>Прирост выручки к точке А</span><b id="eDelta">+690 000 ₽</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="q">
+  <span class="k">7 · Вопросы на стратегическую встречу</span>
+  <h2>Что уточним, чтобы собрать точную дорожную карту</h2>
+  <div class="check">
+    <div class="ck"><span class="bx"></span><div>Куда сейчас падают 2 700 регистраций<small>BotHelp, Salebot, GetCourse или Senler, и какая доходимость до покупки</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Линейка и чеки по ротангу<small>тарифы «Ротангового рая», клуба и наличие мини-продукта до 2 000 ₽</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Архив видео-исходников<small>есть ли готовые нарезки рук и процесса плетения ротанга из 300+ уроков</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Роль текущего рилсмейкера<small>передаёт сырьё и остаётся на выкладке по регламенту или забираем весь цикл</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Статистика пробных Reels в IG<small>тестировали ли Trial Reels и какие темы давали максимум кодовых слов</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Как сейчас продаёте в базе<small>автоцепочка, живые запуски или ручные дожимы в переписке</small></div></div>
+  </div>
+</main>
+
+<script>
+const fmt = n => Math.round(n).toLocaleString('ru-RU');
+function updEcon(){
+  const regs = +document.getElementById('eRegs').value;
+  const check = +document.getElementById('eCheck').value;
+  const conv = +document.getElementById('eConv').value;
+  document.getElementById('eRegsV').textContent = fmt(regs) + ' рег';
+  document.getElementById('eCheckV').textContent = fmt(check) + ' ₽';
+  document.getElementById('eConvV').textContent = conv.toFixed(1) + '%';
+  const oldBuy = Math.round(2700 * (conv / 100));
+  const newBuy = Math.round(regs * (conv / 100));
+  const oldRev = oldBuy * check;
+  const newRev = newBuy * check;
+  document.getElementById('eOldBuy').textContent = oldBuy;
+  document.getElementById('eNewBuy').textContent = newBuy;
+  document.getElementById('eNewRev').textContent = fmt(newRev) + ' ₽';
+  document.getElementById('eDelta').textContent = '+' + fmt(Math.max(0, newRev - oldRev)) + ' ₽';
+}
+['eRegs','eCheck','eConv'].forEach(id => document.getElementById(id).addEventListener('input', updEcon));
+updEcon();
+</script>
+</body>
+</html>

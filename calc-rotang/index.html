@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор расчёта ротанга на кашпо · Homelinesse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+:root{--bg:#f9f6f1;--card:#ffffff;--ink:#1b241e;--muted:#5e6861;--green:#1f3b2c;--terra:#c85a32;--sand:#e8dfd1;--soft:#f2ece1;--display:"Playfair Display",Georgia,serif;--body:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--body)}
+.wrap{max-width:940px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:24px}
+.top-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:700;font-size:13.5px;color:var(--green);background:var(--soft);padding:8px 14px;border-radius:999px;transition:.2s}
+.back:hover{background:var(--sand)}
+.badge{font-size:12.5px;font-weight:700;color:var(--terra);background:#fbeae3;padding:6px 12px;border-radius:999px}
+.hero{background:var(--green);color:#fff;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}
+@media(max-width:740px){.hero{grid-template-columns:1fr}}
+.hero-t{padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.hero h1{font-family:var(--display);font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0}
+.hero p{margin:0;opacity:.92;font-size:14.5px}
+.hero-img{min-height:240px;position:relative;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--sand);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 28px rgba(31,59,44,.05)}
+h2{font-size:18px;font-weight:800;margin:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between}
+.field label b{color:var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab{border:1.5px solid var(--sand);background:var(--bg);border-radius:12px;padding:10px 8px;font:600 13px var(--body);cursor:pointer;text-align:center;transition:.2s}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+input[type=range]{width:100%;accent-color:var(--terra);cursor:pointer}
+select{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--sand);font:600 14px var(--body);background:var(--bg)}
+.res-box{background:var(--green);color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:rgba(255,255,255,.1);border-radius:14px;padding:12px}
+.kpi span{font-size:12px;opacity:.85;display:block}
+.kpi b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:#ffd8c2}
+.list{margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.cta{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:14px 18px;border-radius:14px;transition:.2s;border:none;cursor:pointer;width:100%}
+.cta:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.note{font-size:12.5px;color:var(--muted);text-align:center}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card,.hero{animation:fadeUp .45s ease both}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a class="back" href="../">← Вернуться к стратегии</a>
+    <span class="badge">Прототип лид-магнита №1 · Кодовое слово РОТАНГ</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-t">
+      <h1>Калькулятор расчёта ротанга на кашпо</h1>
+      <p>Введите размеры вашей ёмкости и за 10 секунд узнайте точный метраж ротанга с запасом 10%, шаг стоек и список инструментов для старта</p>
+    </div>
+    <div class="hero-img">
+      <img src="../img/calc-rotang.jpg" alt="Плетение кашпо из искусственного ротанга">
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Параметры вашей ёмкости</h2>
+      <div class="field">
+        <label>Форма основы</label>
+        <div class="tabs" id="shapeTabs">
+          <button type="button" class="tab active" data-shape="cyl">Цилиндр / ведро</button>
+          <button type="button" class="tab" data-shape="cone">Конус (кашпо)</button>
+          <button type="button" class="tab" data-shape="box">Ящик / короб</button>
+        </div>
+      </div>
+      <div class="field">
+        <label><span>Диаметр (или ширина), см</span><b id="vDiam">28 см</b></label>
+        <input type="range" id="diam" min="15" max="60" value="28">
+      </div>
+      <div class="field">
+        <label><span>Высота ёмкости, см</span><b id="vHeight">26 см</b></label>
+        <input type="range" id="height" min="12" max="55" value="26">
+      </div>
+      <div class="field">
+        <label>Профиль ротанга</label>
+        <select id="profile">
+          <option value="7">Полумесяц 7 мм (классика для кашпо)</option>
+          <option value="8">Лента 8 мм (плотное плетение)</option>
+          <option value="12">Широкий полумесяц 12 мм (быстрая сборка)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Плотность / узор</label>
+        <select id="pattern">
+          <option value="1.15">Классическое осьминожкой / через 1</option>
+          <option value="1.3">Плотное «косичка» / двойное</option>
+          <option value="1.0">Свободное (с просветом)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Ваш расчёт на 1 изделие</h2>
+      <div class="res-box">
+        <div class="kpis">
+          <div class="kpi"><span>Нужно ротанга (+10% запас)</span><b id="outMeters">64 м</b></div>
+          <div class="kpi"><span>Примерный вес</span><b id="outWeight">0.78 кг</b></div>
+          <div class="kpi"><span>Рекомендуемых стоек</span><b id="outStakes">22 шт</b></div>
+          <div class="kpi"><span>Шаг между стойками</span><b id="outStep">4.0 см</b></div>
+        </div>
+      </div>
+      <ul class="list" id="toolsList">
+        <li>Ёмкость-основа с отверстиями по верхнему и нижнему краю</li>
+        <li>Ротанг выбранного профиля: <b id="outPack">1 бухта по 1 кг (останется ~220 г на пробу)</b></li>
+        <li>Инструменты: строительный фен, кусачки, рулетка и паяльник/сверло 7-8 мм</li>
+      </ul>
+      <a class="cta" href="https://t.me/tatiana_yurova_loza_school" target="_blank" rel="noopener">Забрать схему плетения и чек-лист в Telegram →</a>
+      <p class="note">В живой воронке кнопка ведёт в Telegram-бот с автоматической проверкой подписки и выдачей видеоинструкции</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const shapeBtns = document.querySelectorAll('#shapeTabs .tab');
+let shape = 'cyl';
+shapeBtns.forEach(b => b.addEventListener('click', () => {
+  shapeBtns.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  shape = b.dataset.shape;
+  calc();
+}));
+
+function calc(){
+  const d = +document.getElementById('diam').value;
+  const h = +document.getElementById('height').value;
+  const prof = +document.getElementById('profile').value;
+  const pat = +document.getElementById('pattern').value;
+
+  document.getElementById('vDiam').textContent = d + ' см';
+  document.getElementById('vHeight').textContent = h + ' см';
+
+  const shapeK = shape === 'cyl' ? 1.0 : (shape === 'cone' ? 0.92 : 1.18);
+  const perim = shape === 'box' ? d * 4 : Math.PI * d;
+  const rows = Math.ceil((h * 10) / prof);
+  const stakes = Math.max(12, Math.round((perim / 4.0) / 2) * 2);
+  const step = (perim / stakes).toFixed(1);
+
+  const rawMeters = ((perim * rows) / 100 + (stakes * h * 1.35) / 100) * pat * shapeK;
+  const totalMeters = Math.round(rawMeters * 1.10);
+  const gramsPerMeter = prof === 7 ? 12 : (prof === 8 ? 14 : 18);
+  const kg = ((totalMeters * gramsPerMeter) / 1000).toFixed(2);
+
+  document.getElementById('outMeters').textContent = totalMeters + ' м';
+  document.getElementById('outWeight').textContent = kg + ' кг';
+  document.getElementById('outStakes').textContent = stakes + ' шт';
+  document.getElementById('outStep').textContent = step + ' см';
+  document.getElementById('outPack').textContent = kg <= 1.0
+    ? `хватит 1 мотка по 1 кг (остаток ~${Math.max(0, Math.round((1 - kg)*1000))} г)`
+    : `потребуется ~${Math.ceil(kg)} кг (берите 2 кг с запасом на ручку/кромку)`;
+}
+['diam','height','profile','pattern'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
