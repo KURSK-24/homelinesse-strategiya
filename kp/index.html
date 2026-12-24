@@ -175,6 +175,9 @@ input[type=range]{width:100%;accent-color:var(--terra);cursor:pointer}
 .tool-acc[open] .tool-plus::before{content:"-"}
 .tool-acc:not([open]) .tool-plus::before{content:"+"}
 .tool-body{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);line-height:1.5}
+
+.price-blur{filter:blur(7px);user-select:none;transition:filter .25s ease}
+.price-card.revealed .price-blur{filter:none;user-select:auto}
 </style>
 </head>
 <body>
@@ -658,31 +661,39 @@ input[type=range]{width:100%;accent-color:var(--terra);cursor:pointer}
   </div>
 
   <div class="grid-2" id="offer">
-    <div class="price-card" id="tariff-base" onclick="selectTariff('base')" style="background:var(--card);border-color:var(--sand);cursor:pointer;">
+    <div class="price-card" id="tariff-base" onclick="selectTariff('base')" style="background:var(--card);border:2px solid var(--sand);cursor:pointer;">
       <span class="badge indigo">Базовый тариф · Оплата по частям</span>
-      <div class="price-big" style="color:var(--ink);">350 000 ₽ <small style="font-size:14px;font-weight:600;color:var(--muted);">за 3 месяца</small></div>
-      <div style="display:inline-block;background:var(--indigo-soft);color:var(--indigo);font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:8px;margin-bottom:10px;">Можно платить частями · помесячно</div>
-      <p style="font-size:13.5px;color:var(--ink);margin-bottom:10px;">Разбивка: <b>150 000 ₽</b> (М1: сборка ОС и запуск) + <b>100 000 ₽</b> (М2) + <b>100 000 ₽</b> (М3). Уже в 1-й месяц всё запущено и работает</p>
-      <ul class="clean">
+      <div class="price-blur" style="margin:8px 0 4px;">
+        <div class="price-big" style="color:var(--ink);margin:0;">350 000 ₽ <small style="font-size:14px;font-weight:600;color:var(--muted);">за 3 месяца</small></div>
+      </div>
+      <div style="display:inline-block;background:var(--indigo-soft);color:var(--indigo);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:8px;margin-bottom:10px;">Можно платить частями · помесячно</div>
+      <div class="price-blur" style="background:#f5f3ff;border:1.5px solid #c7d2fe;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13.5px;color:var(--ink);">
+        <b>Разбивка по месяцам:</b><br>
+        <b>150 000 ₽</b> (М1: сборка ОС и запуск) + <b>100 000 ₽</b> (М2) + <b>100 000 ₽</b> (М3)
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Уже в 1-й месяц всё запущено и работает - при желании можно остановиться даже после 1-го месяца</p>
+      <ul class="clean" style="margin-bottom:14px;">
         <li>Оплата помесячно по реквизитам ИП с актами</li>
         <li>Вся операционная система на нейронках + AI-магниты</li>
-        <li>После 3 мес: передача с инструкцией либо сопровождение по 100К/мес</li>
+        <li>После 3 мес: передача с инструкцией либо сопровождение</li>
       </ul>
+      <div id="tbtn-base" style="display:inline-flex;align-items:center;justify-content:center;width:100%;padding:12px 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;">Узнать стоимость и условия ↓</div>
     </div>
 
     <div class="price-card" id="tariff-ny" onclick="selectTariff('ny')" style="background:linear-gradient(135deg,#eaf1ec 0%,#f5f8f6 100%);border:2.5px solid var(--green);cursor:pointer;box-shadow:0 12px 28px rgba(31,59,44,.12);">
       <span class="badge terra">🎄 Новогоднее предложение · до 31 декабря</span>
-      <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0;">
+      <div class="price-blur" style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 4px;">
         <span style="font-size:20px;color:var(--muted);text-decoration:line-through;font-weight:600;">350 000 ₽</span>
         <span class="price-big" style="margin:0;">300 000 ₽</span>
       </div>
-      <div style="font-size:13.5px;font-weight:800;color:var(--terra);margin-bottom:10px;">за весь цикл 3 месяца · выгода 50 000 ₽</div>
+      <div class="price-blur" style="font-size:13.5px;font-weight:800;color:var(--terra);margin-bottom:10px;">за весь цикл 3 месяца · выгода 50 000 ₽</div>
       <p style="font-size:13.5px;color:var(--ink);margin-bottom:10px;">Полный цикл запуска и сопровождения под ключ: сборка вашей AI-ОС в М1, докрутка связок и выход на +2 700 рег/мес в М2, масштаб и база под запуски в М3</p>
-      <ul class="clean">
-        <li>Фиксируете цену <b>300 000 ₽</b> при старте до 31 декабря</li>
+      <ul class="clean" style="margin-bottom:14px;">
+        <li>Фиксируете спеццену при старте до 31 декабря</li>
         <li>Все AI-магниты, 5 площадок контента, YouTube и бот-воронка</li>
         <li>Система и инструкция остаются у вас навсегда</li>
       </ul>
+      <div id="tbtn-ny" style="display:inline-flex;align-items:center;justify-content:center;width:100%;padding:12px 16px;border-radius:12px;background:var(--green);color:#fff;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(31,59,44,.25);">🎄 Открыть новогоднее предложение ↓</div>
     </div>
   </div>
 
@@ -825,12 +836,16 @@ function selectTariff(t){
   const n = document.getElementById('tariff-ny');
   const btn = document.getElementById('start-btn');
   if(t === 'base'){
+    b.classList.add('revealed');
     b.style.border = '2.5px solid var(--green)';
     n.style.border = '2px solid var(--sand)';
+    document.getElementById('tbtn-base').textContent = '✓ Открыто: 150 + 100 + 100 тыс. ₽';
     btn.textContent = 'Выбрать базовый (150 + 100 + 100 тыс.)';
   } else {
+    n.classList.add('revealed');
     n.style.border = '2.5px solid var(--green)';
-    b.style.border = '1px solid var(--sand)';
+    b.style.border = '2px solid var(--sand)';
+    document.getElementById('tbtn-ny').textContent = '🎄 Открыто: 300 000 ₽ (выгода 50 000 ₽)';
     btn.textContent = '🎄 Выбрать новогоднее (300 000 ₽)';
   }
 }
