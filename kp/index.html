@@ -155,6 +155,26 @@ input[type=range]{width:100%;accent-color:var(--terra);cursor:pointer}
 .btn-terra{background:var(--terra);color:#fff}
 .btn-terra:hover{background:#b14b27;transform:translateY(-1px)}
 .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+
+/* OS Accordions with + / - */
+.ceh-acc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:15px 16px;transition:.18s}
+.ceh-acc[open]{background:rgba(255,255,255,.1);border-color:#ffd8c2}
+.ceh-acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ceh-acc summary::-webkit-details-marker{display:none}
+.ceh-plus{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(200,90,50,.28);color:#ffd8c2;display:grid;place-items:center;font-weight:800;font-size:17px;line-height:1}
+.ceh-acc[open] .ceh-plus::before{content:"-"}
+.ceh-acc:not([open]) .ceh-plus::before{content:"+"}
+.ceh-body{margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#d6e2db;line-height:1.5}
+
+.tool-acc{background:var(--card);border:1px solid var(--sand);border-radius:14px;padding:13px 16px;transition:.15s}
+.tool-acc[open]{border-color:var(--green);background:#f7faf8}
+.tool-acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:14px}
+.tool-acc summary::-webkit-details-marker{display:none}
+.tool-plus{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:var(--green-2);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:16px}
+.tool-acc[open] .tool-plus{background:var(--green);color:#fff}
+.tool-acc[open] .tool-plus::before{content:"-"}
+.tool-acc:not([open]) .tool-plus::before{content:"+"}
+.tool-body{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);line-height:1.5}
 </style>
 </head>
 <body>
@@ -404,38 +424,128 @@ input[type=range]{width:100%;accent-color:var(--terra);cursor:pointer}
   </div>
 </section>
 
-<!-- 6. ОПЕРАЦИОННАЯ СИСТЕМА НА НЕЙРОНКАХ (ВКУСНЫЙ БЛОК) -->
+<!-- 6. ОПЕРАЦИОННАЯ СИСТЕМА НА НЕЙРОНКАХ (6 ЦЕХОВ + ДВИЖКИ С ПЛЮСИКАМИ) -->
 <section id="os-block">
   <span class="k">6 · Операционная система контента на нейронках</span>
-  <h2>Вы покупаете не просто «часы подрядчика», а работающий завод, который остаётся в вашем проекте</h2>
-  <p class="sub">На рынке подрядчик уходит - и поток контента останавливается. Мы в 1-й месяц разворачиваем под Homelinesse персональную AI-операционную систему (настроенную под голос Татьяны, ваш 3-летний архив МК, визуал ротанга и вашу воронку). Дальше вы сами выбираете: оставить нас на сопровождении или передать систему своему сотруднику</p>
+  <h2>Вы покупаете не просто «часы подрядчика», а 6-цеховой завод, который остаётся в вашем проекте</h2>
+  <p class="sub">На рынке подрядчик уходит - и поток контента останавливается. Мы в 1-й месяц разворачиваем под Homelinesse персональную AI-операционную систему (настроенную под голос Татьяны, ваш 3-летний архив МК, визуал ротанга и вашу воронку). Нажмите на «+» в любом цехе или инструменте, чтобы посмотреть, как он устроен</p>
 
   <div class="card dark" style="padding:24px;">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
-      <span class="badge terra" style="background:rgba(200,90,50,.28);color:#ffd8c2;">Архитектура вашей ОС · 4 цеха 24/7</span>
-      <span style="font-size:12.5px;color:#a7c4b5;">Учится 1 раз на архиве школы - работает на бесконечное число гипотез</span>
+      <span class="badge terra" style="background:rgba(200,90,50,.28);color:#ffd8c2;">Архитектура вашей ОС · 6 цехов 24/7</span>
+      <span style="font-size:12.5px;color:#a7c4b5;">Нажимайте на «+» внутри цеха, чтобы раскрыть детали работы</span>
     </div>
-    <div class="grid-4">
-      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;">
-        <b style="color:#ffd8c2;font-size:12px;display:block;margin-bottom:4px;">ЦЕХ 1 · МОЗГ И АРХИВ</b>
-        <h4 style="color:#fff;margin-bottom:6px;">База смыслов + AI-редактор</h4>
-        <p style="font-size:12.5px;color:#c9d6ce;">Обучен на ваших МК и живых запусках. Генерирует сценарии, заголовки, посты в ТГ и 15-мин нарезки YouTube в голосе Татьяны без ежедневных созвонов</p>
-      </div>
-      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;">
-        <b style="color:#ffd8c2;font-size:12px;display:block;margin-bottom:4px;">ЦЕХ 2 · ДИСТРИБУЦИЯ</b>
-        <h4 style="color:#fff;margin-bottom:6px;">Автопостинг в 5 площадок</h4>
-        <p style="font-size:12.5px;color:#c9d6ce;">Уникализирует ролики, накладывает дизайн и раздаёт по расписанию в IG Ленту, Trial Reels, YT Shorts, длинный YouTube, ТГ и ВК</p>
-      </div>
-      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;">
-        <b style="color:#ffd8c2;font-size:12px;display:block;margin-bottom:4px;">ЦЕХ 3 · ПЕРЕХВАТ</b>
-        <h4 style="color:#fff;margin-bottom:6px;">AI-магниты и бот-воронка</h4>
-        <p style="font-size:12.5px;color:#c9d6ce;">Примерка плетения в комнату по фото, конструктор изделий и 15-мин МК забирают человека из комментариев и ведут в автовеб</p>
-      </div>
-      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;">
-        <b style="color:#ffd8c2;font-size:12px;display:block;margin-bottom:4px;">ЦЕХ 4 · ОБРАТНАЯ СВЯЗЬ</b>
-        <h4 style="color:#fff;margin-bottom:6px;">Сквозная аналитика</h4>
-        <p style="font-size:12.5px;color:#c9d6ce;">Видно, какой ролик и магнит дал дешёвые реги и продажи по 30 000 ₽. Победители сразу идут в тираж в Цех 1</p>
-      </div>
+    <div class="grid-3">
+      <details class="ceh-acc" open>
+        <summary>
+          <div>
+            <b style="color:#ffd8c2;font-size:11.5px;display:block;margin-bottom:3px;">ЦЕХ 1 · РАДАР РЫНКА</b>
+            <h4 style="color:#fff;">Парсинг конкурентов и трендов</h4>
+          </div>
+          <span class="ceh-plus"></span>
+        </summary>
+        <div class="ceh-body">Отслеживает виральные Reels, Shorts и длинные видео в нише плетения и хендмейда. Забирает темы с доказанными охватами (100K-1.6M), переносит рабочие хуки в ваш банк идей без плагиата</div>
+      </details>
+
+      <details class="ceh-acc">
+        <summary>
+          <div>
+            <b style="color:#ffd8c2;font-size:11.5px;display:block;margin-bottom:3px;">ЦЕХ 2 · МОЗГ И АРХИВ</b>
+            <h4 style="color:#fff;">Паспорт смыслов и AI-редактор</h4>
+          </div>
+          <span class="ceh-plus"></span>
+        </summary>
+        <div class="ceh-body">Обучен на 3-летнем архиве МК, запусков и голосе Татьяны. Пишет сценарии роликов, посты в ТГ, заголовки и цепочки прогрева без нейроштампов и без ежедневных созвонов с экспертом</div>
+      </details>
+
+      <details class="ceh-acc">
+        <summary>
+          <div>
+            <b style="color:#ffd8c2;font-size:11.5px;display:block;margin-bottom:3px;">ЦЕХ 3 · ВИДЕОЦЕХ</b>
+            <h4 style="color:#fff;">Нарезка МК и уникализация</h4>
+          </div>
+          <span class="ceh-plus"></span>
+        </summary>
+        <div class="ceh-body">Режет длинные запуски на 15-20-минутные открытые уроки для YouTube и собирает пачки коротких Reels/Shorts. Уникализирует хиты (смена фона, кадрирования, темпа) для заливки в Trial Reels</div>
+      </details>
+
+      <details class="ceh-acc">
+        <summary>
+          <div>
+            <b style="color:#ffd8c2;font-size:11.5px;display:block;margin-bottom:3px;">ЦЕХ 4 · ДИЗАЙН И ВИЗУАЛ</b>
+            <h4 style="color:#fff;">Обложки, карусели и AI-графика</h4>
+          </div>
+          <span class="ceh-plus"></span>
+        </summary>
+        <div class="ceh-body">Собирает кликабельные обложки для YouTube, визуальные карусели в Instagram в единой палитре Homelinesse и карточки для постов в Telegram</div>
+      </details>
+
+      <details class="ceh-acc">
+        <summary>
+          <div>
+            <b style="color:#ffd8c2;font-size:11.5px;display:block;margin-bottom:3px;">ЦЕХ 5 · ДИСТРИБУЦИЯ</b>
+            <h4 style="color:#fff;">Автопостинг в 5+ площадок</h4>
+          </div>
+          <span class="ceh-plus"></span>
+        </summary>
+        <div class="ceh-body">Единая очередь выкладки по расписанию: IG Лента, IG Trial Reels (5-15/день), YouTube Shorts (с кнопкой «Связанное видео»), длинный YouTube, Telegram и VK без ручной загрузки</div>
+      </details>
+
+      <details class="ceh-acc">
+        <summary>
+          <div>
+            <b style="color:#ffd8c2;font-size:11.5px;display:block;margin-bottom:3px;">ЦЕХ 6 · ПЕРЕХВАТ И КАССА</b>
+            <h4 style="color:#fff;">AI-магниты, боты и аналитика</h4>
+          </div>
+          <span class="ceh-plus"></span>
+        </summary>
+        <div class="ceh-body">Выдаёт примерку в интерьер по фото и конструктор изделий через кодовые слова, переводит в автовеб/запуск и передаёт в Цех 1 данные, какой ролик и магнит дали продажи по 30 000 ₽</div>
+      </details>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom:10px;">Все инструменты, движки и плагины системы (раскройте «+» для деталей):</h3>
+    <div class="grid-2">
+      <details class="tool-acc">
+        <summary><span>1. Движок смыслов и голоса автора (AI-редакция)</span><span class="tool-plus"></span></summary>
+        <div class="tool-body">Фиксирует манеру речи Татьяны, боли новичков/практиков и табу школы. Проверяет каждый текст и заголовок на «человечность», убирая шаблоны нейросетей до публикации</div>
+      </details>
+
+      <details class="tool-acc">
+        <summary><span>2. Плагин анализа конкурентов и банка хуков</span><span class="tool-plus"></span></summary>
+        <div class="tool-body">Выгружает свежие ролики конкурентов в YouTube и Instagram, фильтрует аномальные залёты и переписывает проверенные конструкции заголовков под ротанг</div>
+      </details>
+
+      <details class="tool-acc">
+        <summary><span>3. Движок автонарезки и рендера видео</span><span class="tool-plus"></span></summary>
+        <div class="tool-body">Автоматически вырезает паузы, накладывает субтитры, плашки заголовков и склеивает 15-минутные МК для YouTube или десятки вариаций Trial Reels из вашего видеоархива</div>
+      </details>
+
+      <details class="tool-acc">
+        <summary><span>4. Модуль дизайна каруселей и обложек YouTube</span><span class="tool-plus"></span></summary>
+        <div class="tool-body">Генерирует серии слайдов и обложек по утверждённым шаблонам школы - чтобы обложка выделялась в поиске YouTube и давала высокий CTR</div>
+      </details>
+
+      <details class="tool-acc">
+        <summary><span>5. Движок AI-примерки изделий в интерьер</span><span class="tool-plus"></span></summary>
+        <div class="tool-body">Веб-сервис для лид-магнита: пользователь загружает фото своей комнаты/балкона, а нейросеть встраивает туда плетёное кашпо или кресло и ведёт на ваш автовеб</div>
+      </details>
+
+      <details class="tool-acc">
+        <summary><span>6. Движок автопостинга в 5+ соцсетей</span><span class="tool-plus"></span></summary>
+        <div class="tool-body">Пакетная загрузка контента на недели вперёд с адаптацией описаний, кодовых слов и хэштегов под каждую площадку (IG, YT, ТГ, ВК)</div>
+      </details>
+
+      <details class="tool-acc">
+        <summary><span>7. Связка перехвата в директ и ТГ-бот (BotHelp)</span><span class="tool-plus"></span></summary>
+        <div class="tool-body">Мгновенно ловит кодовые слова в комментариях, проверяет подписку, выдаёт креативный AI-магнит, сегментирует зрителя и дожимает до автовеба и ежемесячного запуска</div>
+      </details>
+
+      <details class="tool-acc">
+        <summary><span>8. Движок сквозной аналитики и отчётности</span><span class="tool-plus"></span></summary>
+        <div class="tool-body">Размечает каждый ролик, площадку и магнит уникальными метками. Еженедельно показывает путь от просмотра до регистрации и покупки за 30 000 ₽</div>
+      </details>
     </div>
   </div>
 
@@ -446,7 +556,7 @@ input[type=range]{width:100%;accent-color:var(--terra);cursor:pointer}
       <div>
         <p style="font-size:14px;color:var(--ink);">Даже если после нашей совместной работы вы решите вести маркетинг полностью внутри своей команды - <b>вся собранная операционная система остаётся в проекте Homelinesse</b>:</p>
         <ul class="clean" style="margin-top:8px;">
-          <li>Все настроенные AI-агенты, промпты и карта смыслов Татьяны</li>
+          <li>Все 6 настроенных цехов, AI-движки, промпты и карта смыслов Татьяны</li>
           <li>Банк проверенных заголовков, шаблоны дизайна и сборки роликов</li>
           <li>Готовые боты, креативные AI-магниты и сквозная разметка</li>
           <li><b>Пошаговая инструкция для вашего сотрудника:</b> приходит новый человек и бесшовно продолжает выпускать тот же объём контента без потери масштаба</li>
