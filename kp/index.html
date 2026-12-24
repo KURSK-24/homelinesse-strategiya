@@ -548,29 +548,49 @@ input[type=range]{width:100%;accent-color:var(--terra);cursor:pointer}
   </div>
 
   <div class="grid-2" id="offer">
-    <div class="price-card">
-      <span class="badge green" style="background:#fff;">Стоимость запуска и сопровождения (цикл 3 месяца)</span>
-      <div class="price-big">150 000 ₽ <small style="font-size:15px;font-weight:500;color:var(--muted);">Месяц 1 · далее 100 000 ₽/мес</small></div>
-      <p style="font-size:13.5px;color:var(--ink);margin-bottom:10px;">Итого за 3-месячный цикл под ключ: <b>350 000 ₽</b> (150К + 100К + 100К, оплата помесячно по реквизитам ИП с актами)</p>
+    <div class="price-card" id="tariff-base" onclick="selectTariff('base')" style="background:var(--card);border-color:var(--sand);cursor:pointer;">
+      <span class="badge indigo">Базовый тариф · Оплата по частям</span>
+      <div class="price-big" style="color:var(--ink);">350 000 ₽ <small style="font-size:14px;font-weight:600;color:var(--muted);">за 3 месяца</small></div>
+      <div style="display:inline-block;background:var(--indigo-soft);color:var(--indigo);font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:8px;margin-bottom:10px;">Можно платить частями · помесячно</div>
+      <p style="font-size:13.5px;color:var(--ink);margin-bottom:10px;">Разбивка: <b>150 000 ₽</b> (М1: сборка ОС и запуск) + <b>100 000 ₽</b> (М2) + <b>100 000 ₽</b> (М3). Уже в 1-й месяц всё запущено и работает</p>
       <ul class="clean">
-        <li><b>Месяц 1 (150 000 ₽):</b> развёртывание и настройка вашей операционной системы на нейронках под проект, пересборка воронки, запуск 2 креативных AI-магнитов, упаковка YouTube и старт контента</li>
-        <li><b>Месяцы 2 и 3 (по 100 000 ₽/мес):</b> сопровождение конвейера (Reels, Trial, Shorts, 15-мин МК, ТГ), новые AI-магниты от 1 раза в 2 недели, докрутка конверсий в автовеб и ежемесячные запуски</li>
-        <li><b>После 3 месяцев:</b> система и инструкция остаются у вас навсегда (бесшовная передача сотруднику) либо продолжаем сопровождение по 100 000 ₽/мес</li>
+        <li>Оплата помесячно по реквизитам ИП с актами</li>
+        <li>Вся операционная система на нейронках + AI-магниты</li>
+        <li>После 3 мес: передача с инструкцией либо сопровождение по 100К/мес</li>
       </ul>
     </div>
 
-    <div class="card dark">
-      <span class="badge terra" style="background:rgba(200,90,50,.25);color:#ffd8c2;">Что нужно для старта на 1-й неделе</span>
-      <h3 style="color:#fff;">Минимум от Татьяны, фокус на данных</h3>
-      <ul class="clean" style="color:#d6e2db;">
-        <li><b>1. Статистика «под капотом»:</b> конверсия автовеба 2024 и прошлых живых запусков (сколько доходят и покупают по 30 000 ₽)</li>
-        <li><b>2. Доступ к архиву:</b> папка с записями МК, живых запусков и исходниками плетения</li>
-        <li><b>3. Доступы к площадкам и боту:</b> IG, YouTube, ТГ-канал и сервис рассылок/ботов</li>
-      </ul>
-      <div style="margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
-        <button class="btn btn-terra" onclick="copyStart()">Скопировать сообщение для старта</button>
+    <div class="price-card" id="tariff-ny" onclick="selectTariff('ny')" style="background:linear-gradient(135deg,#eaf1ec 0%,#f5f8f6 100%);border:2.5px solid var(--green);cursor:pointer;box-shadow:0 12px 28px rgba(31,59,44,.12);">
+      <span class="badge terra">🎄 Новогоднее предложение · до 31 декабря</span>
+      <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0;">
+        <span style="font-size:20px;color:var(--muted);text-decoration:line-through;font-weight:600;">350 000 ₽</span>
+        <span class="price-big" style="margin:0;">300 000 ₽</span>
       </div>
-      <p id="copy-msg" style="font-size:12.5px;color:#ffd8c2;min-height:18px;"></p>
+      <div style="font-size:13.5px;font-weight:800;color:var(--terra);margin-bottom:10px;">за весь цикл 3 месяца · выгода 50 000 ₽</div>
+      <p style="font-size:13.5px;color:var(--ink);margin-bottom:10px;">Полный цикл запуска и сопровождения под ключ: сборка вашей AI-ОС в М1, докрутка связок и выход на +2 700 рег/мес в М2, масштаб и база под запуски в М3</p>
+      <ul class="clean">
+        <li>Фиксируете цену <b>300 000 ₽</b> при старте до 31 декабря</li>
+        <li>Все AI-магниты, 5 площадок контента, YouTube и бот-воронка</li>
+        <li>Система и инструкция остаются у вас навсегда</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card dark" style="margin-top:4px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+      <div style="max-width:650px;">
+        <span class="badge terra" style="background:rgba(200,90,50,.25);color:#ffd8c2;margin-bottom:8px;">Что нужно для старта на 1-й неделе</span>
+        <h3 style="color:#fff;margin-bottom:8px;">Минимум от Татьяны, фокус на данных</h3>
+        <ul class="clean" style="color:#d6e2db;">
+          <li><b>1. Статистика «под капотом»:</b> конверсия автовеба 2024 и прошлых живых запусков (сколько доходят и покупают по 30 000 ₽)</li>
+          <li><b>2. Доступ к архиву:</b> папка с записями МК, живых запусков и исходниками плетения</li>
+          <li><b>3. Доступы к площадкам и боту:</b> IG, YouTube, ТГ-канал и сервис рассылок/ботов</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:260px;">
+        <button class="btn btn-terra" id="start-btn" onclick="copyStart()">🎄 Выбрать новогоднее (300 000 ₽)</button>
+        <p id="copy-msg" style="font-size:12.5px;color:#ffd8c2;min-height:18px;">Нажмите, чтобы скопировать сообщение для старта</p>
+      </div>
     </div>
   </div>
 </section>
@@ -688,11 +708,31 @@ function recalc(){
 ['cRegs','cShow','cBuy','cCheck'].forEach(id => document.getElementById(id).addEventListener('input', recalc));
 recalc();
 
+let selectedTariff = 'ny';
+function selectTariff(t){
+  selectedTariff = t;
+  const b = document.getElementById('tariff-base');
+  const n = document.getElementById('tariff-ny');
+  const btn = document.getElementById('start-btn');
+  if(t === 'base'){
+    b.style.border = '2.5px solid var(--green)';
+    n.style.border = '2px solid var(--sand)';
+    btn.textContent = 'Выбрать базовый (150 + 100 + 100 тыс.)';
+  } else {
+    n.style.border = '2.5px solid var(--green)';
+    b.style.border = '1px solid var(--sand)';
+    btn.textContent = '🎄 Выбрать новогоднее (300 000 ₽)';
+  }
+}
+
 function copyStart(){
-  const msg = 'Посмотрели КП по Homelinesse (150К в 1-й месяц со сборкой ОС + по 100К/мес во 2-3 мес). Готовы дать статистику автовеба, доступы к архиву МК и запускать 1-ю неделю.';
+  const tTxt = selectedTariff === 'ny'
+    ? 'Новогоднее предложение (300 000 ₽ за 3 месяца до 31 декабря)'
+    : 'Базовый тариф (150К + 100К + 100К помесячно)';
+  const msg = 'Посмотрели КП по Homelinesse. Выбираем ' + tTxt + '. Готовы дать статистику автовеба, доступы к архиву МК и запускать 1-ю неделю.';
   if(navigator.clipboard){
     navigator.clipboard.writeText(msg).then(() => {
-      document.getElementById('copy-msg').textContent = '✓ Сообщение скопировано в буфер обмена';
+      document.getElementById('copy-msg').textContent = '✓ Скопировано: ' + tTxt;
     });
   }
 }
