@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коммерческое предложение · Homelinesse · Автоворонка и 2 500+ холодных регистраций/мес</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f9f6f1; --card:#ffffff; --ink:#1b241e; --muted:#5c665f;
+  --green:#1f3b2c; --green-2:#eaf1ec; --terra:#c85a32; --terra-2:#fbeae3;
+  --indigo:#3730a3; --indigo-soft:#eef2ff;
+  --amber:#b45309; --amber-soft:#fef3c7;
+  --rose:#be123c; --rose-soft:#ffe4e6;
+  --sand:#e6ddd0; --line:#e3dacb;
+  --display:"Playfair Display",Georgia,serif; --body:"Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 var(--body);overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.18;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(22px,3vw,30px);letter-spacing:-.01em}
+h3{font-weight:700;font-size:17px}
+p{margin:0}
+a{color:inherit}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px max(16px,4vw);align-items:center}
+.nav-brand{font-weight:800;font-size:13.5px;color:var(--green);margin-right:10px;white-space:nowrap}
+.nav a{flex:none;text-decoration:none;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--green-2);color:var(--green);transition:.2s}
+.nav a:hover{background:var(--green);color:#fff}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#172d21 0%,#1f3b2c 60%,#284a38 100%);color:#fff;padding:38px max(16px,4vw) 46px}
+.hero-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}}
+.kick{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700;margin-bottom:14px;letter-spacing:.02em}
+.hero h1{font-family:var(--display);font-size:clamp(28px,4.2vw,44px)}
+.hero .lead{font-size:15.5px;opacity:.92;margin-top:12px;max-width:54ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600}
+
+.hero-card{background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.28)}
+.hero-pic{aspect-ratio:16/9;overflow:hidden}
+.hero-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-kpis{padding:16px 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hk{background:var(--green-2);border-radius:12px;padding:10px 12px}
+.hk b{display:block;font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.hk span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+.hk.accent{background:var(--terra-2)}
+.hk.accent b{color:var(--terra)}
+
+/* Layout */
+.wrap{max-width:1100px;margin:0 auto;padding:42px max(16px,4vw) 72px;display:flex;flex-direction:column;gap:54px}
+section{display:flex;flex-direction:column;gap:18px}
+.k{align-self:flex-start;background:var(--terra);color:#fff;font-weight:700;font-size:12px;padding:5px 13px;border-radius:999px;letter-spacing:.02em}
+.sub{color:var(--muted);max-width:72ch;font-size:15px}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:920px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:1fr}}
+@media(max-width:680px){.grid-2,.grid-4{grid-template-columns:1fr}}
+
+.card{background:var(--card);border:1px solid var(--sand);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.card.green{background:var(--green-2);border-color:#c6d9cd}
+.card.terra{background:var(--terra-2);border-color:#efc4b4}
+.card.dark{background:#16221b;color:#fff;border-color:#263a2f}
+.badge{align-self:flex-start;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px}
+.badge.green{background:var(--green-2);color:var(--green)}
+.badge.terra{background:var(--terra-2);color:var(--terra)}
+.badge.indigo{background:var(--indigo-soft);color:var(--indigo)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.rose{background:var(--rose-soft);color:var(--rose)}
+
+.ins{background:var(--green);color:#fff;border-radius:18px;padding:16px 20px;display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start}
+.ins .i{width:30px;height:30px;border-radius:50%;background:var(--terra);display:grid;place-items:center;font-weight:800}
+.ins b{color:#ffd8c2}
+
+/* Scenario tiles */
+.sc-tile{border-radius:18px;padding:16px 18px;border:2px solid transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:.18s}
+.sc-tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.06)}
+.sc-tile.active{border-color:var(--green);box-shadow:0 12px 28px rgba(31,59,44,.14)}
+.sc-tile h3{font-size:21px;font-weight:800;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.sc-cta{font-size:12.5px;font-weight:800;color:var(--green)}
+
+.decomp-step{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;background:#f5f2eb;margin-bottom:8px}
+.decomp-step:last-child{margin-bottom:0;background:var(--green);color:#fff}
+.decomp-step:last-child small{color:#d3e2d8}
+.decomp-step .ds-num{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.decomp-step small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+/* Tables */
+.tbl-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#f4efe6}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--green);font-weight:800}
+
+details.acc{background:var(--card);border:1.5px solid var(--green);border-radius:16px;padding:14px 18px}
+details.acc summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.acc summary::after{content:"Развернуть +";font-size:12px;color:#fff;background:var(--green);padding:5px 12px;border-radius:8px;font-weight:700;white-space:nowrap}
+details.acc[open] summary::after{content:"Свернуть -";background:var(--terra)}
+details.acc .acc-body{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* Calculator */
+.calc-box{background:#16221b;color:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+@media(max-width:780px){.calc-box{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld:last-child{margin-bottom:0}
+.fld label{font-size:13px;font-weight:600;color:#c9d6ce;display:flex;justify-content:space-between}
+.fld label b{color:#ffd8c2;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--terra);cursor:pointer}
+.calc-res{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:11px}
+.cr-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:8px;font-size:13.5px}
+.cr-row:last-child{border:none;padding-bottom:0}
+.cr-row b{font-size:19px;color:#ffd8c2;font-variant-numeric:tabular-nums}
+
+/* Funnel & Prototypes */
+.vf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.vf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.vf-grid{grid-template-columns:1fr}}
+.vf-step{background:var(--card);border:1px solid var(--sand);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.vf-num{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.vf-step ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+
+.proto-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:780px){.proto-mini{grid-template-columns:1fr}}
+.pm-card{background:var(--card);border:1px solid var(--sand);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pm-card img{width:100%;height:140px;object-fit:cover;display:block}
+.pm-bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pm-bd b{font-size:14.5px}
+.pm-bd p{font-size:12.5px;color:var(--muted);flex:1}
+.pm-btn{display:inline-flex;justify-content:center;align-items:center;padding:8px 12px;border-radius:10px;background:var(--green-2);color:var(--green);text-decoration:none;font-weight:700;font-size:12.5px;margin-top:6px;transition:.15s}
+.pm-btn:hover{background:var(--green);color:#fff}
+
+/* Gantt */
+.gantt-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--sand);border-radius:20px;padding:18px}
+.gantt-table{min-width:760px}
+.g-head,.g-row{display:grid;grid-template-columns:250px repeat(12,1fr);gap:4px;align-items:center}
+.g-head{font-size:11.5px;font-weight:800;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line);text-align:center}
+.g-head div:first-child{text-align:left}
+.g-row{padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.g-row:last-child{border-bottom:0}
+.g-cell{height:22px;border-radius:5px;background:#f2ece2}
+.g-on{background:var(--green)}
+.g-terra{background:var(--terra)}
+.g-indigo{background:var(--indigo)}
+.g-amber{background:var(--amber)}
+.g-gate{border:2px solid var(--ink);background:#fff}
+
+/* Pricing */
+.price-card{background:var(--card);border:2px solid var(--sand);border-radius:20px;padding:22px;cursor:pointer;transition:.18s}
+.price-card.selected{border-color:var(--green);background:var(--green-2);box-shadow:0 12px 28px rgba(31,59,44,.12)}
+.price-big{font-size:32px;font-weight:800;color:var(--green);margin:6px 0;font-variant-numeric:tabular-nums}
+.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:13.5px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;border:0;transition:.18s}
+.btn-terra{background:var(--terra);color:#fff}
+.btn-terra:hover{background:#b14b27;transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-brand">Homelinesse · КП под ключ</span>
+  <a href="#request">Запрос и решение</a>
+  <a href="#funnel">Автоворонка</a>
+  <a href="#scenarios">4 сценария</a>
+  <a href="#calculator">Калькулятор (30 000 ₽)</a>
+  <a href="#roadmap">Этапы и Гант</a>
+  <a href="#offer">Стоимость и старт</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="kick">Коммерческое предложение для онлайн-школы Homelinesse · 24.12.2026</span>
+      <h1>Автоворонка и 2 500+ холодных регистраций/мес под ключ</h1>
+      <p class="lead">Вам не нужна внутренняя кухня и операционка. Мы берём на себя полный цикл как внешний отдел маркетинга: сборку автоворонки, лид-магниты, производство и выпуск контента (IG + YouTube + ТГ), дизайн, нарезку и докрутку до продаж при среднем чеке 30 000 ₽</p>
+      <div class="meta">
+        <span>Сопровождение от 100 000 ₽/мес</span>
+        <span>Цикл сборки и разгона: 3 месяца</span>
+        <span>Окупаемость: от 4 продаж в месяц</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-pic"><img src="../img/hero-rotang.jpg" alt="Школа плетения Homelinesse"></div>
+      <div class="hero-kpis">
+        <div class="hk"><b>2 500+ рег/мес</b><span>цель по холодному органическому трафику</span></div>
+        <div class="hk"><b>30 000 ₽</b><span>средний чек продукта в модели</span></div>
+        <div class="hk accent"><b>~37 ₽ / рег</b><span>расчётная цена лида в реалистичном плане</span></div>
+        <div class="hk accent"><b>100 000 ₽/мес</b><span>отдел маркетинга и автоворонок под ключ</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1. ЗАПРОС И РЕШЕНИЕ -->
+<section id="request">
+  <span class="k">1 · Задача после встречи и наш формат</span>
+  <h2>Заменяем дорогой платный трафик системной органикой и автоворонкой</h2>
+  <p class="sub">Сейчас школа получает около 2 500 регистраций в месяц преимущественно с холодного платного трафика. Наша задача - выстроить сопоставимый по объёму (2 500+ рег/мес) поток с холодной органики и упаковать его в управляемую автоворонку без ручной рутины с вашей стороны</p>
+
+  <div class="grid-3">
+    <div class="card terra">
+      <span class="badge terra">Как сейчас (платный трафик)</span>
+      <h3>2 500 рег обходятся в 375 000 - 750 000 ₽/мес</h3>
+      <p style="font-size:13.5px; color:var(--muted);">При средней цене холодной регистрации на рынке 150-300 ₽ вы ежемесячно платите бюджету. Стоит остановить рекламу - поток регистраций падает до нуля, а ролики в IG/YT сейчас сливают в одно слово БОКС про бумажную лозу</p>
+    </div>
+    <div class="card green">
+      <span class="badge green">Что делаем мы (под ключ)</span>
+      <h3>Отдел маркетинга за 100 000 ₽/мес</h3>
+      <p style="font-size:13.5px; color:var(--muted);">Вся механика производства (сценарии, нарезки, дизайн обложек, выпуск форматов в IG, YouTube, ТГ и сборка ботов) - на нашей стороне. Вы получаете готовые воронки, поток регистраций и еженедельную аналитику</p>
+    </div>
+    <div class="card">
+      <span class="badge indigo">Почему от 3 месяцев</span>
+      <h3>Сборка + разгон + докрутка конверсий</h3>
+      <p style="font-size:13.5px; color:var(--muted);">За 1 месяц невозможно одновременно собрать автоворонку, протестировать 3-4 лид-магнита, разогнать алгоритмы Reels/YouTube и замерить доходимость до чека 30 000 ₽. За 3 месяца система выходит на стабильный поток и окупается кратно</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. АРХИТЕКТУРА АВТОВОРОНКИ И КОНТЕНТА -->
+<section id="funnel">
+  <span class="k">2 · Архитектура автоворонки под ключ</span>
+  <h2>От холодного просмотра к покупке за 30 000 ₽ без ручного участия команды</h2>
+  <p class="sub">Мы не показываем «внутреннюю кухню», а фиксируем 4 конкретных узла системы, которые строим и сопровождаем каждый месяц</p>
+
+  <div class="vf-grid">
+    <div class="vf-step">
+      <div class="vf-num">1</div>
+      <h3>Холодный трафик (IG + YouTube)</h3>
+      <ul>
+        <li>2-3 ролика в день в ленту IG + 2-4 пробных (Trial Reels) на холодную аудиторию</li>
+        <li>Дублирование в YouTube Shorts с SEO-заголовками и кнопкой «Связанное видео»</li>
+        <li>1 длинное SEO-видео в неделю на YouTube (из базы уроков и живых разборов)</li>
+      </ul>
+    </div>
+    <div class="vf-step">
+      <div class="vf-num">2</div>
+      <h3>Сегментированный вход (3-4 магнита)</h3>
+      <ul>
+        <li>Вместо одной копипасты БОКС ставим разные кодовые слова под боли ротанга</li>
+        <li>Интерактивные калькуляторы и тесты вместо сухих PDF (выше доходимость в бот)</li>
+        <li>Мгновенная выдача в директе + перевод в Telegram-бот с UTM-меткой ролика</li>
+      </ul>
+    </div>
+    <div class="vf-step">
+      <div class="vf-num">3</div>
+      <h3>Автоворонка и прогрев в ТГ</h3>
+      <ul>
+        <li>Цепочка касаний в боте: выдача пользы -> диагностика уровня -> кейсы учениц</li>
+        <li>Регулярный контент в Telegram-канале (смыслы, дизайн, разборы изделий, истории)</li>
+        <li>Мягкий трипваер / мини-продукт или сразу квалификация на флагман 30 000 ₽</li>
+      </ul>
+    </div>
+    <div class="vf-step" style="border-color:var(--green); background:var(--green-2);">
+      <div class="vf-num" style="background:var(--terra);">4</div>
+      <h3>Продажа 30 000 ₽ и дожим</h3>
+      <ul>
+        <li>Автоматический переход в оплату / на отдел продаж с историей шагов клиента</li>
+        <li>Серия дожимов по тем, кто открыл тариф, но не оплатил в первые 24 часа</li>
+        <li>Еженедельный отчёт: какой ролик и какой магнит дал дешёвые регистрации и оплаты</li>
+      </ul>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom:10px;">3 прототипа лид-магнитов под ротанг уже собраны и готовы к встройке в воронку:</h3>
+    <div class="proto-mini">
+      <div class="pm-card">
+        <img src="../img/calc-rotang.jpg" alt="Калькулятор ротанга">
+        <div class="pm-bd">
+          <b>Калькулятор расчёта ротанга</b>
+          <p>Новички вводят размеры кашпо и получают точный метраж, шаг стоек и список инструментов</p>
+          <a class="pm-btn" href="../calc-rotang/" target="_blank">Открыть прототип →</a>
+        </div>
+      </div>
+      <div class="pm-card">
+        <img src="../img/calc-dohod.jpg" alt="Калькулятор дохода">
+        <div class="pm-bd">
+          <b>Калькулятор дохода на плетении</b>
+          <p>Показывает себестоимость, маржу и заработок в месяц при плетении кашпо и мебели на заказ</p>
+          <a class="pm-btn" href="../calc-dohod/" target="_blank">Открыть прототип →</a>
+        </div>
+      </div>
+      <div class="pm-card">
+        <img src="../img/test-izdelie.jpg" alt="Тест изделия">
+        <div class="pm-bd">
+          <b>Тест «Первое изделие за вечер»</b>
+          <p>Сегментирует уровень человека за 4 вопроса и ведёт на релевантный вводный урок</p>
+          <a class="pm-btn" href="../test-izdelie/" target="_blank">Открыть прототип →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 4 СЦЕНАРИЯ НА ЦИФРАХ -->
+<section id="scenarios">
+  <span class="k">3 · Финансовая модель за 3 месяца (4 сценария)</span>
+  <h2>Пессимистичный, Реалистичный, Оптимистичный и Вау-эффект на чеке 30 000 ₽</h2>
+  <p class="sub">Мы ещё не заглядывали «под капот» вашей текущей CRM и ботов, поэтому конверсия из регистрации в покупку показана как расчётный диапазон модели (0,8% - 1,8%) и уточняется по факту замера на 1-2 неделе. Охваты опираются на ваши живые аккаунты IG (183K) и YouTube (73.4K)</p>
+
+  <div class="grid-4" id="sc-tiles">
+    <div class="sc-tile" id="sc-pess" style="background:var(--rose-soft);" onclick="selectScenario('pess')">
+      <div><span class="badge rose">1. Пессимистичный</span><h3>3 600 рег</h3><p style="font-size:12.5px;color:var(--muted);">~1 200 рег/мес · без залётов</p></div>
+      <span class="sc-cta">Открыть расчёт ↓</span>
+    </div>
+    <div class="sc-tile active" id="sc-real" style="background:var(--green-2);" onclick="selectScenario('real')">
+      <div><span class="badge green">2. Реалистичный (цель)</span><h3>8 100 рег</h3><p style="font-size:12.5px;color:var(--muted);">~2 700 рег/мес · под запрос</p></div>
+      <span class="sc-cta">Открыт ниже ✓</span>
+    </div>
+    <div class="sc-tile" id="sc-opt" style="background:var(--indigo-soft);" onclick="selectScenario('opt')">
+      <div><span class="badge indigo">3. Оптимистичный</span><h3>16 000 рег</h3><p style="font-size:12.5px;color:var(--muted);">~5 300 рег/мес · серии 50К+</p></div>
+      <span class="sc-cta">Открыть расчёт ↓</span>
+    </div>
+    <div class="sc-tile" id="sc-wow" style="background:var(--amber-soft);" onclick="selectScenario('wow')">
+      <div><span class="badge amber">4. Вау-эффект</span><h3>30 250 рег</h3><p style="font-size:12.5px;color:var(--muted);">~10 000 рег/мес · вирусные хиты</p></div>
+      <span class="sc-cta">Открыть расчёт ↓</span>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h3 id="sc-title">Реалистичный сценарий · 3 месяца</h3>
+        <span class="badge green" id="sc-badge">Выход на 2 500+ рег/мес</span>
+      </div>
+      <div id="sc-steps"></div>
+    </div>
+    <div class="card">
+      <h3>Нарастание регистраций и выручки по месяцам (Реалистичный)</h3>
+      <p style="font-size:12.5px;color:var(--muted);">М1 - сборка воронки и разгон охватов; М2 - выход на целевые 2 500+ рег; М3 - масштаб и дожим когорт</p>
+      <div style="height:250px;position:relative;"><canvas id="growthChart"></canvas></div>
+    </div>
+  </div>
+
+  <details class="acc">
+    <summary>Сводная таблица всех 4 сценариев за 3 месяца (охваты, лиды, CPL, продажи, чистая прибыль)</summary>
+    <div class="acc-body tbl-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Показатель (за 3 месяца)</th>
+            <th class="num">Пессимистичный</th>
+            <th class="num">Реалистичный</th>
+            <th class="num">Оптимистичный</th>
+            <th class="num">Вау-эффект</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Суммарные охваты (IG + YT)</td><td class="num">900 000</td><td class="num">1 800 000</td><td class="num">3 200 000</td><td class="num">5 500 000</td></tr>
+          <tr><td>Конверсия из просмотра в регистрацию</td><td class="num">0,40%</td><td class="num">0,45%</td><td class="num">0,50%</td><td class="num">0,55%</td></tr>
+          <tr><td><b>Регистраций в воронку (всего / в мес)</b></td><td class="num"><b>3 600 (1 200)</b></td><td class="num pos"><b>8 100 (2 700)</b></td><td class="num pos"><b>16 000 (5 333)</b></td><td class="num pos"><b>30 250 (10 083)</b></td></tr>
+          <tr><td>Цена регистрации по чеку агентства (CPL)</td><td class="num">83 ₽</td><td class="num pos">37 ₽</td><td class="num pos">19 ₽</td><td class="num pos">10 ₽</td></tr>
+          <tr><td>Конверсия в покупку (расчётный ориентир)</td><td class="num">0,8%</td><td class="num">1,2%</td><td class="num">1,5%</td><td class="num">1,8%</td></tr>
+          <tr><td>Продаж по чеку 30 000 ₽</td><td class="num">29</td><td class="num">97</td><td class="num">240</td><td class="num">545</td></tr>
+          <tr><td>Валовая выручка</td><td class="num">870 000 ₽</td><td class="num">2 910 000 ₽</td><td class="num">7 200 000 ₽</td><td class="num">16 350 000 ₽</td></tr>
+          <tr><td>Сопровождение (3 мес × 100К) + сервисы + экв. 3,5%</td><td class="num">360 450 ₽</td><td class="num">441 850 ₽</td><td class="num">607 000 ₽</td><td class="num">947 250 ₽</td></tr>
+          <tr><td><b>Прибыль проекта (до налога)</b></td><td class="num pos"><b>+509 550 ₽</b></td><td class="num pos"><b>+2 468 150 ₽</b></td><td class="num pos"><b>+6 593 000 ₽</b></td><td class="num pos"><b>+15 402 750 ₽</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<!-- 4. ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР -->
+<section id="calculator">
+  <span class="k">4 · Интерактивный калькулятор под ваши точные данные</span>
+  <h2>Подставьте реальную конверсию вашей воронки и проверьте экономику за 10 секунд</h2>
+  <div class="calc-box">
+    <div>
+      <div class="fld">
+        <label><span>Холодных регистраций в месяц (из контента)</span><b id="cRegsV">2 500 рег/мес</b></label>
+        <input type="range" id="cRegs" min="1000" max="10000" step="100" value="2500">
+      </div>
+      <div class="fld">
+        <label><span>Средний чек продукта</span><b id="cCheckV">30 000 ₽</b></label>
+        <input type="range" id="cCheck" min="10000" max="60000" step="1000" value="30000">
+      </div>
+      <div class="fld">
+        <label><span>Конверсия из регистрации в покупку</span><b id="cConvV">1.2%</b></label>
+        <input type="range" id="cConv" min="0.4" max="4.0" step="0.1" value="1.2">
+      </div>
+      <div class="fld">
+        <label><span>Текущая цена платной регистрации (для сравнения)</span><b id="cPaidV">200 ₽</b></label>
+        <input type="range" id="cPaid" min="80" max="400" step="10" value="200">
+      </div>
+    </div>
+    <div class="calc-res">
+      <div class="cr-row"><span>Регистраций за 3 месяца</span><b id="rRegs3">7 500</b></div>
+      <div class="cr-row"><span>Продаж в месяц / за 3 мес</span><b id="rSales">30 / 90</b></div>
+      <div class="cr-row"><span>Выручка за 3 месяца</span><b id="rRev3">2 700 000 ₽</b></div>
+      <div class="cr-row"><span>Цена органической регистрации (при 100К/мес)</span><b id="rCpl">40 ₽</b></div>
+      <div class="cr-row"><span>Экономия к платному трафику за 3 мес</span><b id="rSave">1 200 000 ₽</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ЭТАПЫ СОЗДАНИЯ ВОРОНКИ И ГАНТ -->
+<section id="roadmap">
+  <span class="k">5 · План работ по периодам (12 недель / 3 месяца)</span>
+  <h2>Как создаём воронку, запускаем контент и выводим на 2 500+ регистраций</h2>
+  <p class="sub">Первые 4 недели - плотная сборка автоворонки, лид-магнитов и запуск контента. Далее - регулярное производство, аналитика и масштабирование рабочих связок</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <span class="badge terra">Месяц 1 · Недели 1-4</span>
+      <h3>Сборка воронки и старт потока</h3>
+      <ul class="clean">
+        <li>Аудит текущей базы, ботов и чеков; фиксация метрик «точки А»</li>
+        <li>Запуск 3 лид-магнитов под ротанг (калькуляторы + тест)</li>
+        <li>Сборка автоворонки в боте: кодовые слова, сегментация, прогрев, дожим к чеку 30 000 ₽</li>
+        <li>Упаковка ТГ-канала и YouTube (перелинковка «Связанное видео»)</li>
+        <li>Выход на ритм: 2-3 ролика/день + Trial Reels + YT Shorts + 5 постов ТГ/нед</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge green">Месяц 2 · Недели 5-8</span>
+      <h3>Разгон до 2 500+ рег/мес и докрутка</h3>
+      <ul class="clean">
+        <li>Анализ первых 4 недель: какие ролики и магниты дают дешёвую регистрацию</li>
+        <li>Масштабирование хитовых тем (серии обложек, новые углы и нарезки)</li>
+        <li>Запуск 1 длинного SEO-ролика на YouTube в неделю под поисковый спрос</li>
+        <li>Докрутка конверсии внутри автоворонки (усиление слабых шагов дожима)</li>
+        <li>Выход на целевой темп 2 500+ органических регистраций в месяц</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge indigo">Месяц 3 · Недели 9-12</span>
+      <h3>Масштабирование и повторные продажи</h3>
+      <ul class="clean">
+        <li>Запуск 2-й волны прогрева и офферов по накопленной базе (Месяц 1 + Месяц 2)</li>
+        <li>Тест новых форматов контента и дополнительного лид-магнита</li>
+        <li>Финальная оптимизация стоимости регистрации и конверсии в 30 000 ₽</li>
+        <li>Полный отчёт за квартал + план масштабирования на следующие 3-6 месяцев</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="gantt-wrap">
+    <div class="gantt-table">
+      <div class="g-head">
+        <div>Задача / этап</div>
+        <div>Н1</div><div>Н2</div><div>Н3</div><div>Н4</div>
+        <div>Н5</div><div>Н6</div><div>Н7</div><div>Н8</div>
+        <div>Н9</div><div>Н10</div><div>Н11</div><div>Н12</div>
+      </div>
+      <div class="g-row">
+        <div>1. Брифинг, аудит базы и доступы</div>
+        <div class="g-cell g-gate"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div>
+        <div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div>
+        <div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div>
+      </div>
+      <div class="g-row">
+        <div>2. Адаптация 3 лид-магнитов (калькуляторы + тест)</div>
+        <div class="g-cell g-terra"></div><div class="g-cell g-terra"></div><div class="g-cell"></div><div class="g-cell"></div>
+        <div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div>
+        <div class="g-cell g-amber"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div>
+      </div>
+      <div class="g-row">
+        <div>3. Сборка автоворонки, ботов и дожимов</div>
+        <div class="g-cell g-indigo"></div><div class="g-cell g-indigo"></div><div class="g-cell g-indigo"></div><div class="g-cell"></div>
+        <div class="g-cell"></div><div class="g-cell g-gate"></div><div class="g-cell"></div><div class="g-cell"></div>
+        <div class="g-cell"></div><div class="g-cell g-gate"></div><div class="g-cell"></div><div class="g-cell"></div>
+      </div>
+      <div class="g-row">
+        <div>4. Нарезка, дизайн, Reels + Trial + YT Shorts</div>
+        <div class="g-cell"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div>
+        <div class="g-cell g-on"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div>
+        <div class="g-cell g-on"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div>
+      </div>
+      <div class="g-row">
+        <div>5. Ведение Telegram-канала и длинные видео YT</div>
+        <div class="g-cell"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div>
+        <div class="g-cell g-on"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div>
+        <div class="g-cell g-on"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div><div class="g-cell g-on"></div>
+      </div>
+      <div class="g-row">
+        <div>6. Сквозная аналитика и разбор конверсий</div>
+        <div class="g-cell"></div><div class="g-cell"></div><div class="g-cell g-amber"></div><div class="g-cell g-gate"></div>
+        <div class="g-cell g-amber"></div><div class="g-cell g-amber"></div><div class="g-cell g-amber"></div><div class="g-cell g-gate"></div>
+        <div class="g-cell g-amber"></div><div class="g-cell g-amber"></div><div class="g-cell g-amber"></div><div class="g-cell g-gate"></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px;">Белая рамка - контрольная точка / отчётный созвон с продюсером (15-20 минут раз в 2-4 недели).</p>
+  </div>
+</section>
+
+<!-- 6. СТОИМОСТЬ И СТАРТ -->
+<section id="offer">
+  <span class="k">6 · Стоимость сопровождения и условия старта</span>
+  <h2>100 000 ₽/мес за полный цикл автоворонки и контент-маркетинга</h2>
+  <p class="sub">На рынке отдельная команда под эти задачи (стратег, сценарист, монтажёр, дизайнер, техспец по ботам) обходится в 180 000 - 240 000 ₽/мес плюс разовый запуск воронки. Мы закрываем всё под ключ по фиксированной ставке сопровождения</p>
+
+  <div class="grid-2">
+    <div class="price-card selected" id="pc-1" onclick="selectPlan(1)">
+      <span class="badge green">Основной формат · Сопровождение от 3 месяцев</span>
+      <div class="price-big">100 000 ₽ <small style="font-size:15px;font-weight:500;color:var(--muted);">/ мес (300 000 ₽ за цикл 3 мес)</small></div>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">Помесячная оплата по реквизитам ИП. В первый месяц уже заложена сборка всей автоворонки и лид-магнитов без отдельной доплаты за запуск</p>
+      <ul class="clean">
+        <li><b>Автоворонка под ключ:</b> сборка ботов, кодовые слова, сегментация, цепочки прогрева и дожимов</li>
+        <li><b>Лид-магниты:</b> адаптация и запуск 3 интерактивных калькуляторов/тестов под ротанг</li>
+        <li><b>Контент-производство:</b> 120-180+ единиц/мес (IG Reels, Trial Reels, YT Shorts, длинные YT, посты в ТГ)</li>
+        <li><b>Дизайн, нарезка, смыслы:</b> работаем на архиве школы без ежедневных съёмок эксперта</li>
+        <li><b>Аналитика:</b> сквозная разметка по каждому ролику и магниту</li>
+      </ul>
+    </div>
+
+    <div class="card dark">
+      <span class="badge terra" style="background:rgba(200,90,50,.25);color:#ffd8c2;">Что нужно от вас для старта</span>
+      <h3 style="color:#fff;">Запуск за 48 часов после согласования</h3>
+      <ul class="clean" style="color:#d6e2db;">
+        <li><b>1. Доступы и «под капот»:</b> статистика текущей базы, бот/CRM (куда падают 2 500 рег) и тарифы по ротангу</li>
+        <li><b>2. Исходники видео:</b> папка с нарезками плетения, фрагментами уроков и записями Татьяны (из 300+ уроков)</li>
+        <li><b>3. 1 установочный созвон (45 мин):</b> зафиксировать смыслы, приоритетный продукт за 30 000 ₽ и регламент</li>
+      </ul>
+      <div style="margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
+        <button class="btn btn-terra" onclick="copyStart()">Скопировать сообщение для старта</button>
+        <a class="btn btn-ghost" href="../" target="_blank">Открыть аудит и прототипы</a>
+      </div>
+      <p id="copy-msg" style="font-size:12.5px;color:#ffd8c2;min-height:18px;"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const fmt = n => Math.round(n).toLocaleString('ru-RU');
+
+const scenarios = {
+  pess: {
+    title: 'Пессимистичный сценарий · 3 месяца',
+    badge: 'Без залётов · база 3 600 рег',
+    cls: 'rose',
+    steps: [
+      ['1. Охваты (IG + YouTube)', '900 000 за 3 мес (~300К/мес) без вирусных выстрелов', '900 000'],
+      ['2. Регистрации в автоворонку', 'CR 0,40% в бот (~1 200 рег/мес, 83 ₽ за лид)', '3 600 рег'],
+      ['3. Продажи (чек 30 000 ₽)', 'Ориентир CR 0,8% из регистрации в оплату', '29 продаж'],
+      ['4. Валовая выручка и итог', 'После вычета 300К сопровождения + сервисов + экв. 3,5%', '+509 550 ₽']
+    ]
+  },
+  real: {
+    title: 'Реалистичный сценарий · 3 месяца',
+    badge: 'Цель 2 500+ рег/мес закрыта',
+    cls: 'green',
+    steps: [
+      ['1. Охваты (IG + YouTube)', '1 800 000 за 3 мес (выход на 600-800К/мес)', '1 800 000'],
+      ['2. Регистрации в автоворонку', 'CR 0,45% в бот (~2 700 рег/мес, ~37 ₽ за лид)', '8 100 рег'],
+      ['3. Продажи (чек 30 000 ₽)', 'Ориентир CR 1,2% из регистрации в оплату', '97 продаж'],
+      ['4. Валовая выручка и итог', 'Выручка 2 910 000 ₽ · прибыль после всех расходов', '+2 468 150 ₽']
+    ]
+  },
+  opt: {
+    title: 'Оптимистичный сценарий · 3 месяца',
+    badge: 'Серии 50-100К+ · 5 300 рег/мес',
+    cls: 'indigo',
+    steps: [
+      ['1. Охваты (IG + YouTube)', '3 200 000 за 3 мес за счёт серийных прострелов', '3 200 000'],
+      ['2. Регистрации в автоворонку', 'CR 0,50% в бот (~5 333 рег/мес, ~19 ₽ за лид)', '16 000 рег'],
+      ['3. Продажи (чек 30 000 ₽)', 'Ориентир CR 1,5% с докрученной автоворонкой', '240 продаж'],
+      ['4. Валовая выручка и итог', 'Выручка 7 200 000 ₽ · прибыль после всех расходов', '+6 593 000 ₽']
+    ]
+  },
+  wow: {
+    title: 'Вау-эффект · 3 месяца',
+    badge: 'Вирусные связки · 10 000+ рег/мес',
+    cls: 'amber',
+    steps: [
+      ['1. Охваты (IG + YouTube)', '5 500 000 за 3 мес (вирусные ролики 200К+)', '5 500 000'],
+      ['2. Регистрации в автоворонку', 'CR 0,55% в бот (~10 083 рег/мес, ~10 ₽ за лид)', '30 250 рег'],
+      ['3. Продажи (чек 30 000 ₽)', 'Ориентир CR 1,8% + повторные продажи по базе', '545 продаж'],
+      ['4. Валовая выручка и итог', 'Выручка 16 350 000 ₽ · прибыль после всех расходов', '+15 402 750 ₽']
+    ]
+  }
+};
+
+function selectScenario(key){
+  ['pess','real','opt','wow'].forEach(k => document.getElementById('sc-'+k).classList.toggle('active', k===key));
+  const s = scenarios[key];
+  document.getElementById('sc-title').textContent = s.title;
+  const b = document.getElementById('sc-badge');
+  b.textContent = s.badge;
+  b.className = 'badge ' + s.cls;
+  document.getElementById('sc-steps').innerHTML = s.steps.map(r => `
+    <div class="decomp-step">
+      <div><b>${r[0]}</b><small>${r[1]}</small></div>
+      <div class="ds-num">${r[2]}</div>
+    </div>
+  `).join('');
+}
+selectScenario('real');
+
+new Chart(document.getElementById('growthChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Месяц 1 (Сборка)', 'Месяц 2 (Выход на цель)', 'Месяц 3 (Масштаб)'],
+    datasets: [
+      { label: 'Регистрации в бот', data: [1500, 2900, 3700], backgroundColor: '#1f3b2c', borderRadius: 8, yAxisID: 'y' },
+      { label: 'Выручка, тыс. ₽', data: [540, 1050, 1320], type: 'line', borderColor: '#c85a32', backgroundColor: '#c85a32', borderWidth: 3, tension: 0.3, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom' } },
+    scales: {
+      y: { position: 'left', title: { display: true, text: 'Регистрации' } },
+      y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Тыс. ₽' } }
+    }
+  }
+});
+
+function recalc(){
+  const regs = +document.getElementById('cRegs').value;
+  const check = +document.getElementById('cCheck').value;
+  const conv = +document.getElementById('cConv').value;
+  const paid = +document.getElementById('cPaid').value;
+  document.getElementById('cRegsV').textContent = fmt(regs) + ' рег/мес';
+  document.getElementById('cCheckV').textContent = fmt(check) + ' ₽';
+  document.getElementById('cConvV').textContent = conv.toFixed(1) + '%';
+  document.getElementById('cPaidV').textContent = fmt(paid) + ' ₽';
+
+  const regs3 = regs * 3;
+  const salesM = Math.round(regs * (conv / 100));
+  const sales3 = salesM * 3;
+  const rev3 = sales3 * check;
+  const cpl = Math.round(100000 / regs);
+  const save = Math.max(0, (regs3 * paid) - 300000);
+
+  document.getElementById('rRegs3').textContent = fmt(regs3);
+  document.getElementById('rSales').textContent = salesM + ' / ' + sales3;
+  document.getElementById('rRev3').textContent = fmt(rev3) + ' ₽';
+  document.getElementById('rCpl').textContent = cpl + ' ₽';
+  document.getElementById('rSave').textContent = fmt(save) + ' ₽';
+}
+['cRegs','cCheck','cConv','cPaid'].forEach(id => document.getElementById(id).addEventListener('input', recalc));
+recalc();
+
+function selectPlan(n){
+  document.getElementById('pc-1').classList.toggle('selected', n===1);
+}
+function copyStart(){
+  const msg = 'Посмотрели КП по Homelinesse (100 000 ₽/мес на цикл 3 месяца). Готовы созвониться, дать доступы к текущей базе и исходникам и запускать 1-ю неделю.';
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(msg).then(() => {
+      document.getElementById('copy-msg').textContent = '✓ Сообщение скопировано в буфер обмена';
+    });
+  }
+}
+</script>
+</body>
+</html>
